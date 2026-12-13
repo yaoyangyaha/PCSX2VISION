@@ -27,7 +27,8 @@ PCSX2VISION 从最终画面估算运动，并使用固定深度值。快速转�
 | FSR 超分辨率 | `vision/amd/` | `amd_fidelityfx_loader_dx12.dll`、`amd_fidelityfx_upscaler_dx12.dll` |
 | FSR 帧生成 | `vision/amd/` | `amd_fidelityfx_loader_dx12.dll`、`amd_fidelityfx_framegeneration_dx12.dll` |
 
-DLSS 帧生成需要兼容的 GeForce RTX 40 系列或更新型号的显卡。使用 RTX 3060 Ti 时，可以尝试搭配 DLSS 超分辨率和 AMD FSR 2 倍帧生成。更多预设与单游戏配置选项见[配置指南](VISION_SETUP.md)。
+DLSS 帧生成需要兼容的 GeForce RTX 40 系列或更新型号的显卡。具体针对显卡性能对标的配置详见[配置指南](VISION_SETUP.md)。
+已在 Nvidia GeForce 4070ti super 以及 Nvidia GeForce 3060ti 平台上测试，工作正常
 
 ## 从源码构建
 
