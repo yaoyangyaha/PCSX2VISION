@@ -1420,6 +1420,7 @@ public:
 		bool depth_feedback       : 1; ///< Depth feedback loops can be done with DS directly (otherwise need to copy to separate RT).  Implies `feedback_loops`.
 		bool aa1                  : 1; ///< Supports the GS AA1 feature.
 		bool rov                  : 1; ///< Supports rasterizer ordered views for both depth and color.
+		bool vision_upscaling     : 1; ///< Supports NVIDIA DLSS / AMD FSR Super Resolution & Frame Generation.
 		FeatureSupport()
 		{
 			memset(this, 0, sizeof(*this));
@@ -1736,6 +1737,8 @@ public:
 	void Resize(int width, int height);
 
 	void CAS(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect, bool sharpen_only);
+	virtual bool VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect);
+	virtual u32 VisionGenerateFrames(GSTexture* tex, const GSVector4& src_uv, const GSVector4& draw_rect, std::array<GSTexture*, 3>& out_frames);
 	bool GaussianBlur(GSTexture*& tex, GSVector4& src_uv, const GSVector4& draw_rect, float scale, bool refresh);
 
 	bool ResizeRenderTarget(GSTexture** t, int w, int h, bool preserve_contents, bool recycle);

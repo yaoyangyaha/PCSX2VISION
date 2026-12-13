@@ -21,6 +21,8 @@ namespace D3D12MA
 	class Allocator;
 }
 
+class GSVisionManager;
+
 struct D3D12CommandList
 {
 	// Main command list
@@ -614,6 +616,10 @@ public:
 
 	/// Set dirty flags on everything to force re-bind at next draw time.
 	void InvalidateCachedState();
+	void RestoreDescriptorHeapsAndState();
+
+	bool VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect) override;
+	u32 VisionGenerateFrames(GSTexture* tex, const GSVector4& src_uv, const GSVector4& draw_rect, std::array<GSTexture*, 3>& out_frames) override;
 
 	/// Binds all dirty state to the command buffer.
 	bool ApplyUtilityState(bool already_execed = false);
@@ -745,6 +751,7 @@ private:
 	const ID3D12PipelineState* m_current_pipeline = nullptr;
 
 	std::unique_ptr<GSTexture12> m_null_texture;
+	std::unique_ptr<GSVisionManager> m_vision_manager;
 
 	// current pipeline selector - we save this in the struct to avoid re-zeroing it every draw
 	PipelineSelector m_pipeline_selector = {};

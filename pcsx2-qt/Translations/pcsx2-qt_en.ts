@@ -59,6 +59,14 @@
         <source>File not found: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>About PCSX2VISION</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PCSX2VISION is a fork of PCSX2, a free and open-source PlayStation 2 (PS2) emulator, enhanced with NVIDIA DLSS and AMD FSR Super Resolution and Frame Generation. Its purpose is to emulate the PS2&apos;s hardware, using a combination of MIPS CPU Interpreters, Recompilers and a Virtual Machine which manages hardware states and PS2 system memory.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AchievementLoginDialog</name>
@@ -13809,6 +13817,138 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <source>Eject Card</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Super Resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Native AA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ultra Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4 (Preset K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4.5 (Preset M)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR 3.1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR 4.x</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA Optical Flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GPU Compute Optical Flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SR Sharpness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS Model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FG Multiplier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Motion Estimation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GS</name>
@@ -13982,6 +14122,46 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <location filename="../../pcsx2/GS/Renderers/DX11/GSDevice11.cpp" line="604"/>
         <source>The Direct3D 11 renderer is running at feature level 10.0. This is an UNSUPPORTED configuration.
 Do not request support, please upgrade your hardware/drivers first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS/FSR Super Resolution requires the Direct3D 12 graphics API.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS/FSR Frame Generation requires the Direct3D 12 graphics API.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS Super Resolution failed to initialize. Ensure an RTX GPU and nvngx_dlss.dll in vision/nvidia/ are available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR Super Resolution failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_upscaler_dx12.dll in vision/amd/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS Frame Generation failed to initialize. Requires RTX 40/50 (or compatible driver with HAGS) and nvngx_dlssg.dll in vision/nvidia/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR Frame Generation failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_framegeneration_dx12.dll in vision/amd/.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PCSX2VISION: NVIDIA DLSS Super Resolution active ({}x{} -&gt; {}x{})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PCSX2VISION: AMD FSR Super Resolution active ({}x{} -&gt; {}x{})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PCSX2VISION: NVIDIA DLSS Frame Generation active ({}x{})</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PCSX2VISION: AMD FSR Frame Generation active ({}x{})</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16662,6 +16842,134 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>NxAGSS downsampling (Nx Automatic Grid SuperSampling)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Super Resolution:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disabled (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Native AA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ultra Performance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SR Sharpness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS Model:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4 (Preset K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4.5 (Preset M)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR Version:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR 3.1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR 4.x</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Motion Estimation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA Optical Flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GPU Compute Optical Flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frame Generation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NVIDIA DLSS Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AMD FSR Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FG Multiplier:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2x (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>3x (DLSS MFG)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>4x (DLSS MFG)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requires Direct3D 12 (or Auto on Windows). Place runtime DLLs in vision/nvidia/ (nvngx_dlss.dll, nvngx_dlssg.dll) or vision/amd/ (amd_fidelityfx_*_dx12.dll).</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>GraphicsSettingsHeader</name>
@@ -18359,6 +18667,86 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
     <message>
         <location filename="../Settings/GraphicsSettingsWidget.cpp" line="829"/>
         <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Super Resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disabled (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quality (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SR Sharpness</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS Model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DLSS 4 (Preset K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FSR Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frame Generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FG Multiplier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2x (Default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Motion Estimation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -21773,6 +22161,14 @@ The saves will not be recoverable.</source>
     <message>
         <location filename="../Translations.cpp" line="647"/>
         <source>Downloading Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PCSX2VISION</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;About PCSX2VISION...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

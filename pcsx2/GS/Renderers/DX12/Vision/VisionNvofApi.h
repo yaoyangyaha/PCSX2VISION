@@ -1,0 +1,200 @@
+// SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
+// SPDX-License-Identifier: GPL-3.0+
+
+#pragma once
+
+#include "VisionTypes.h"
+
+#include <cstdint>
+
+#ifdef PCSX2VISION_HAS_NVOF_SDK_HEADERS
+#include <nvOpticalFlowCommon.h>
+#include <nvOpticalFlowD3D12.h>
+#else
+
+#ifndef NVOFAPI
+#define NVOFAPI __stdcall
+#endif
+
+struct NvOFHandle_st;
+struct NvOFGPUBufferHandle_st;
+typedef NvOFHandle_st* NvOFHandle;
+typedef NvOFGPUBufferHandle_st* NvOFGPUBufferHandle;
+
+enum NV_OF_STATUS : int
+{
+	NV_OF_SUCCESS = 0,
+	NV_OF_ERR_OF_NOT_AVAILABLE = 1,
+	NV_OF_ERR_UNSUPPORTED_FEATURE = 2,
+	NV_OF_ERR_INVALID_PTR = 3,
+	NV_OF_ERR_INVALID_PARAM = 4,
+	NV_OF_ERR_INVALID_CALL = 5,
+	NV_OF_ERR_INVALID_VERSION = 6,
+	NV_OF_ERR_OUT_OF_MEMORY = 7,
+	NV_OF_ERR_NOT_INITIALIZED = 8,
+	NV_OF_ERR_UNSUPPORTED_DEVICE = 9,
+	NV_OF_ERR_GENERIC = 10,
+};
+
+enum NV_OF_BOOL : int
+{
+	NV_OF_FALSE = 0,
+	NV_OF_TRUE = 1,
+};
+
+enum NV_OF_MODE : int
+{
+	NV_OF_MODE_UNKNOWN = 0,
+	NV_OF_MODE_OPTICALFLOW = 1,
+	NV_OF_MODE_STEREODISPARITY = 2,
+};
+
+enum NV_OF_PERF_LEVEL : int
+{
+	NV_OF_PERF_LEVEL_UNDEFINED = 0,
+	NV_OF_PERF_LEVEL_SLOW = 5,
+	NV_OF_PERF_LEVEL_MEDIUM = 10,
+	NV_OF_PERF_LEVEL_FAST = 20,
+};
+
+enum NV_OF_OUTPUT_VECTOR_GRID_SIZE : int
+{
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE_UNDEFINED = 0,
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE_1 = 1,
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE_2 = 2,
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE_4 = 4,
+};
+
+enum NV_OF_PRED_DIRECTION : int
+{
+	NV_OF_PRED_DIRECTION_FORWARD = 0,
+	NV_OF_PRED_DIRECTION_BOTH = 2,
+};
+
+enum NV_OF_BUFFER_FORMAT : int
+{
+	NV_OF_BUFFER_FORMAT_UNDEFINED = 0,
+	NV_OF_BUFFER_FORMAT_GRAYSCALE8 = 1,
+	NV_OF_BUFFER_FORMAT_NV12 = 2,
+	NV_OF_BUFFER_FORMAT_ABGR8 = 3,
+	NV_OF_BUFFER_FORMAT_SHORT = 4,
+	NV_OF_BUFFER_FORMAT_SHORT2 = 5,
+	NV_OF_BUFFER_FORMAT_UINT = 6,
+	NV_OF_BUFFER_FORMAT_UINT8 = 7,
+};
+
+enum NV_OF_CAPS : int
+{
+	NV_OF_CAPS_SUPPORTED_OUTPUT_GRID_SIZES = 0,
+	NV_OF_CAPS_WIDTH_MIN = 1,
+	NV_OF_CAPS_WIDTH_MAX = 2,
+	NV_OF_CAPS_HEIGHT_MIN = 3,
+	NV_OF_CAPS_HEIGHT_MAX = 4,
+	NV_OF_CAPS_SUPPORT_HINT_GRID_SIZES = 5,
+	NV_OF_CAPS_SUPPORT_ROI = 6,
+	NV_OF_CAPS_SUPPORT_COST_BUFFER = 7,
+	NV_OF_CAPS_SUPPORT_GLOBAL_FLOW = 8,
+	NV_OF_CAPS_SUPPORT_STEREO = 9,
+	NV_OF_CAPS_SUPPORT_BACKWARD_FLOW = 10,
+};
+
+struct NV_OF_PRIV_DATA;
+
+struct NV_OF_INIT_PARAMS
+{
+	uint32_t width;
+	uint32_t height;
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE outGridSize;
+	NV_OF_OUTPUT_VECTOR_GRID_SIZE hintGridSize;
+	NV_OF_MODE mode;
+	NV_OF_PERF_LEVEL perfLevel;
+	NV_OF_BOOL enableExternalHints;
+	NV_OF_BOOL enableOutputCost;
+	NV_OF_PRIV_DATA* hPrivData;
+	NV_OF_PRED_DIRECTION predDirection;
+	NV_OF_BOOL enableGlobalFlow;
+	NV_OF_BUFFER_FORMAT inputBufferFormat;
+	NV_OF_BOOL enableRoi;
+	uint32_t maxRoiCount;
+};
+
+struct NV_OF_FENCE_POINT
+{
+	ID3D12Fence* fence;
+	uint64_t value;
+};
+
+struct NV_OF_REGISTER_RESOURCE_PARAMS_D3D12
+{
+	ID3D12Resource* resource;
+	NV_OF_FENCE_POINT inputFencePoint;
+	NV_OF_FENCE_POINT outputFencePoint;
+	NvOFGPUBufferHandle* hOFGpuBuffer;
+};
+
+struct NV_OF_UNREGISTER_RESOURCE_PARAMS_D3D12
+{
+	NvOFGPUBufferHandle hOFGpuBuffer;
+};
+
+struct NV_OF_ROI_RECT
+{
+	uint32_t start_x;
+	uint32_t start_y;
+	uint32_t width;
+	uint32_t height;
+};
+
+struct NV_OF_EXECUTE_INPUT_PARAMS_D3D12
+{
+	NvOFGPUBufferHandle inputFrame;
+	NvOFGPUBufferHandle referenceFrame;
+	NvOFGPUBufferHandle externalHints;
+	NV_OF_BOOL disableTemporalHints;
+	uint32_t padding;
+	NV_OF_PRIV_DATA* hPrivData;
+	uint32_t padding2;
+	uint32_t numRois;
+	NV_OF_ROI_RECT* roiData;
+	uint32_t numFencePoints;
+	NV_OF_FENCE_POINT* fencePoint;
+};
+
+struct NV_OF_EXECUTE_OUTPUT_PARAMS_D3D12
+{
+	NvOFGPUBufferHandle outputBuffer;
+	NvOFGPUBufferHandle outputCostBuffer;
+	NV_OF_PRIV_DATA* hPrivData;
+	NvOFGPUBufferHandle bwdOutputBuffer;
+	NvOFGPUBufferHandle bwdOutputCostBuffer;
+	NvOFGPUBufferHandle globalFlowBuffer;
+	NV_OF_FENCE_POINT* fencePoint;
+};
+
+typedef NV_OF_STATUS(NVOFAPI* PFNNVCREATEOPTICALFLOWD3D12)(ID3D12Device* pDevice, NvOFHandle* hOFInstance);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFINIT)(NvOFHandle hOf, const NV_OF_INIT_PARAMS* initParams);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFREGISTERRESOURCED3D12)(
+	NvOFHandle hOf, NV_OF_REGISTER_RESOURCE_PARAMS_D3D12* registerParams);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFUNREGISTERRESOURCED3D12)(
+	NV_OF_UNREGISTER_RESOURCE_PARAMS_D3D12* unregisterParams);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFEXECUTED3D12)(
+	NvOFHandle hOf, const NV_OF_EXECUTE_INPUT_PARAMS_D3D12* executeInParams, NV_OF_EXECUTE_OUTPUT_PARAMS_D3D12* executeOutParams);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFDESTROY)(NvOFHandle hOf);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFGETLASTERROR)(NvOFHandle hOf, char lastError[], uint32_t* size);
+typedef NV_OF_STATUS(NVOFAPI* PFNNVOFGETCAPS)(NvOFHandle hOf, NV_OF_CAPS capsParam, uint32_t* capsVal, uint32_t* size);
+
+struct NV_OF_D3D12_API_FUNCTION_LIST
+{
+	PFNNVCREATEOPTICALFLOWD3D12 nvCreateOpticalFlowD3D12;
+	PFNNVOFINIT nvOFInit;
+	void* nvOFGetSurfaceFormatCountD3D12;
+	void* nvOFGetSurfaceFormatD3D12;
+	PFNNVOFREGISTERRESOURCED3D12 nvOFRegisterResourceD3D12;
+	PFNNVOFUNREGISTERRESOURCED3D12 nvOFUnregisterResourceD3D12;
+	PFNNVOFEXECUTED3D12 nvOFExecuteD3D12;
+	PFNNVOFDESTROY nvOFDestroy;
+	PFNNVOFGETLASTERROR nvOFGetLastError;
+	PFNNVOFGETCAPS nvOFGetCaps;
+};
+
+#endif // PCSX2VISION_HAS_NVOF_SDK_HEADERS

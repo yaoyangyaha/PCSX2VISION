@@ -59,6 +59,15 @@
       <source>File not found: %1</source>
       <translation>未找到文件：%1</translation>
     </message>
+
+    <message>
+      <source>About PCSX2VISION</source>
+      <translation>关于 PCSX2VISION</translation>
+    </message>
+    <message>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PCSX2VISION is a fork of PCSX2, a free and open-source PlayStation 2 (PS2) emulator, enhanced with NVIDIA DLSS and AMD FSR Super Resolution and Frame Generation. Its purpose is to emulate the PS2&apos;s hardware, using a combination of MIPS CPU Interpreters, Recompilers and a Virtual Machine which manages hardware states and PS2 system memory.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PCSX2VISION 是免费开源 PlayStation 2 (PS2) 模拟器 PCSX2 的增强分支，集成了 NVIDIA DLSS 与 AMD FSR 超分辨率及帧生成技术。它通过结合 MIPS CPU 解释器、重编译器以及管理硬件状态与 PS2 系统内存的虚拟机来模拟 PS2 硬件。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
   </context>
   <context>
     <name>AchievementLoginDialog</name>
@@ -12572,6 +12581,143 @@ This action cannot be undone.</source>
       <source>Eject Card</source>
       <translation>弹出卡带</translation>
     </message>
+
+    <message>
+      <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+      <translation>AI 超分辨率与帧生成 (PCSX2VISION)</translation>
+    </message>
+    <message>
+      <source>Super Resolution</source>
+      <translation>超分辨率</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS</source>
+      <translation>NVIDIA DLSS</translation>
+    </message>
+    <message>
+      <source>AMD FSR</source>
+      <translation>AMD FSR</translation>
+    </message>
+    <message>
+      <source>Native AA</source>
+      <translation>原生抗锯齿 (Native AA)</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>质量 (默认)</translation>
+    </message>
+    <message>
+      <source>Balanced</source>
+      <translation>平衡</translation>
+    </message>
+    <message>
+      <source>Performance</source>
+      <translation>性能</translation>
+    </message>
+    <message>
+      <source>Ultra Performance</source>
+      <translation>超级性能</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (预设 K)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 (Preset M)</source>
+      <translation>DLSS 4.5 (预设 M)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+      <translation>DLSS 4.5 超级性能 (预设 L)</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>自动 (默认)</translation>
+    </message>
+    <message>
+      <source>FSR 3.1</source>
+      <translation>FSR 3.1</translation>
+    </message>
+    <message>
+      <source>FSR 4.x</source>
+      <translation>FSR 4.x</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation</source>
+      <translation>NVIDIA DLSS 帧生成</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation</source>
+      <translation>AMD FSR 帧生成</translation>
+    </message>
+    <message>
+      <source>NVIDIA Optical Flow</source>
+      <translation>NVIDIA 光流加速</translation>
+    </message>
+    <message>
+      <source>GPU Compute Optical Flow</source>
+      <translation>GPU 计算光流 (通用)</translation>
+    </message>
+    <message>
+      <source>Quality</source>
+      <translation>质量</translation>
+    </message>
+    <message>
+      <source>SR Sharpness</source>
+      <translation>超分辨率锐化</translation>
+    </message>
+    <message>
+      <source>DLSS Model</source>
+      <translation>DLSS 模型</translation>
+    </message>
+    <message>
+      <source>FSR Version</source>
+      <translation>FSR 版本</translation>
+    </message>
+    <message>
+      <source>Frame Generation</source>
+      <translation>帧生成</translation>
+    </message>
+    <message>
+      <source>FG Multiplier</source>
+      <translation>帧生成倍率</translation>
+    </message>
+    <message>
+      <source>Motion Estimation</source>
+      <translation>运动估计</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+      <translation>在 Direct3D 12 中启用 NVIDIA DLSS 或 AMD FSR AI 超分辨率缩放。</translation>
+    </message>
+    <message>
+      <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+      <translation>选择用于 DLSS / FSR 超分辨率的渲染分辨率预设。</translation>
+    </message>
+    <message>
+      <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+      <translation>控制在 DLSS / FSR 超分辨率过程中应用的锐化强度。</translation>
+    </message>
+    <message>
+      <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+      <translation>选择 NVIDIA DLSS 超分辨率使用的神经网络渲染预设。</translation>
+    </message>
+    <message>
+      <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+      <translation>在自动选择、AMD FSR 3.1 或 AMD FSR 4.x 之间切换。</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+      <translation>在 Direct3D 12 中启用 NVIDIA DLSS 帧生成或 AMD FSR 帧生成。</translation>
+    </message>
+    <message>
+      <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+      <translation>选择 NVIDIA DLSS 多帧生成的目标帧率倍率（AMD FSR 支持 2x）。</translation>
+    </message>
+    <message>
+      <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
+      <translation>选择如何为 DLSS 和 FSR 生成运动矢量（硬件 NVIDIA 光流或跨显卡的 GPU 计算光流）。</translation>
+    </message>
   </context>
   <context>
     <name>GS</name>
@@ -12746,6 +12892,47 @@ This action cannot be undone.</source>
 Do not request support, please upgrade your hardware/drivers first.</source>
       <translation>Direct3D 11 渲染器正在以功能级别 10.0 运行。这是不受支持的配置。
 请不要请求支持,请先升级您的硬件/驱动程序。</translation>
+    </message>
+
+    <message>
+      <source>DLSS/FSR Super Resolution requires the Direct3D 12 graphics API.</source>
+      <translation>DLSS/FSR 超分辨率需要 Direct3D 12 图形 API。</translation>
+    </message>
+    <message>
+      <source>DLSS/FSR Frame Generation requires the Direct3D 12 graphics API.</source>
+      <translation>DLSS/FSR 帧生成需要 Direct3D 12 图形 API。</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Super Resolution failed to initialize. Ensure an RTX GPU and nvngx_dlss.dll in vision/nvidia/ are available.</source>
+      <translation>NVIDIA DLSS 超分辨率初始化失败。请确认使用 RTX 显卡并将 nvngx_dlss.dll 放入 vision/nvidia/ 目录。</translation>
+    </message>
+    <message>
+      <source>AMD FSR Super Resolution failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_upscaler_dx12.dll in vision/amd/.</source>
+      <translation>AMD FSR 超分辨率初始化失败。请将 amd_fidelityfx_loader_dx12.dll 和 amd_fidelityfx_upscaler_dx12.dll 放入 vision/amd/ 目录。</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation failed to initialize. Requires RTX 40/50 (or compatible driver with HAGS) and nvngx_dlssg.dll in vision/nvidia/.</source>
+      <translation>NVIDIA DLSS 帧生成初始化失败。需要 RTX 40/50（或开启硬件加速 GPU 计划的兼容驱动）及 vision/nvidia/ 中的 nvngx_dlssg.dll。</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_framegeneration_dx12.dll in vision/amd/.</source>
+      <translation>AMD FSR 帧生成初始化失败。请将 amd_fidelityfx_loader_dx12.dll 和 amd_fidelityfx_framegeneration_dx12.dll 放入 vision/amd/ 目录。</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: NVIDIA DLSS Super Resolution active ({}x{} -&gt; {}x{})</source>
+      <translation>PCSX2VISION: NVIDIA DLSS 超分辨率已启用 ({}x{} -&gt; {}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: AMD FSR Super Resolution active ({}x{} -&gt; {}x{})</source>
+      <translation>PCSX2VISION: AMD FSR 超分辨率已启用 ({}x{} -&gt; {}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: NVIDIA DLSS Frame Generation active ({}x{})</source>
+      <translation>PCSX2VISION: NVIDIA DLSS 帧生成已启用 ({}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: AMD FSR Frame Generation active ({}x{})</source>
+      <translation>PCSX2VISION: AMD FSR 帧生成已启用 ({}x{})</translation>
     </message>
   </context>
   <context>
@@ -15345,6 +15532,135 @@ Scanning recursively takes more time, but will identify files in subdirectories.
       <source>NxAGSS downsampling (Nx Automatic Grid SuperSampling)</source>
       <translation>Nx AGSS 降采样(Nx 自动栅格超采样)</translation>
     </message>
+
+    <message>
+      <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+      <translation>AI 超分辨率与帧生成 (PCSX2VISION)</translation>
+    </message>
+    <message>
+      <source>Super Resolution:</source>
+      <translation>超分辨率:</translation>
+    </message>
+    <message>
+      <source>Disabled (Default)</source>
+      <translation>禁用 (默认)</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS</source>
+      <translation>NVIDIA DLSS</translation>
+    </message>
+    <message>
+      <source>AMD FSR</source>
+      <translation>AMD FSR</translation>
+    </message>
+    <message>
+      <source>Quality:</source>
+      <translation>质量:</translation>
+    </message>
+    <message>
+      <source>Native AA</source>
+      <translation>原生抗锯齿 (Native AA)</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>质量 (默认)</translation>
+    </message>
+    <message>
+      <source>Balanced</source>
+      <translation>平衡</translation>
+    </message>
+    <message>
+      <source>Performance</source>
+      <translation>性能</translation>
+    </message>
+    <message>
+      <source>Ultra Performance</source>
+      <translation>超级性能</translation>
+    </message>
+    <message>
+      <source>SR Sharpness:</source>
+      <translation>超分辨率锐化:</translation>
+    </message>
+    <message>
+      <source>DLSS Model:</source>
+      <translation>DLSS 模型:</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (预设 K)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 (Preset M)</source>
+      <translation>DLSS 4.5 (预设 M)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+      <translation>DLSS 4.5 超级性能 (预设 L)</translation>
+    </message>
+    <message>
+      <source>FSR Version:</source>
+      <translation>FSR 版本:</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>自动 (默认)</translation>
+    </message>
+    <message>
+      <source>FSR 3.1</source>
+      <translation>FSR 3.1</translation>
+    </message>
+    <message>
+      <source>FSR 4.x</source>
+      <translation>FSR 4.x</translation>
+    </message>
+    <message>
+      <source>Motion Estimation:</source>
+      <translation>运动估计:</translation>
+    </message>
+    <message>
+      <source>NVIDIA Optical Flow</source>
+      <translation>NVIDIA 光流加速</translation>
+    </message>
+    <message>
+      <source>GPU Compute Optical Flow</source>
+      <translation>GPU 计算光流 (通用)</translation>
+    </message>
+    <message>
+      <source>Disabled</source>
+      <translation>禁用</translation>
+    </message>
+    <message>
+      <source>Frame Generation:</source>
+      <translation>帧生成:</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation</source>
+      <translation>NVIDIA DLSS 帧生成</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation</source>
+      <translation>AMD FSR 帧生成</translation>
+    </message>
+    <message>
+      <source>FG Multiplier:</source>
+      <translation>帧生成倍率:</translation>
+    </message>
+    <message>
+      <source>2x (Default)</source>
+      <translation>2x (默认)</translation>
+    </message>
+    <message>
+      <source>3x (DLSS MFG)</source>
+      <translation>3x (DLSS 多帧生成)</translation>
+    </message>
+    <message>
+      <source>4x (DLSS MFG)</source>
+      <translation>4x (DLSS 多帧生成)</translation>
+    </message>
+    <message>
+      <source>Requires Direct3D 12 (or Auto on Windows). Place runtime DLLs in vision/nvidia/ (nvngx_dlss.dll, nvngx_dlssg.dll) or vision/amd/ (amd_fidelityfx_*_dx12.dll).</source>
+      <translation>需要 Direct3D 12（或 Windows 下的自动模式）。请将运行时 DLL 放入 vision/nvidia/ (nvngx_dlss.dll、nvngx_dlssg.dll) 或 vision/amd/ (amd_fidelityfx_*_dx12.dll) 目录。</translation>
+    </message>
   </context>
   <context>
     <name>GraphicsSettingsHeader</name>
@@ -16829,6 +17145,91 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
       <location filename="../Settings/GraphicsSettingsWidget.cpp" line="769"/>
       <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
       <translation>强制在 Mailbox 呈现上使用FIFO,即双缓冲而不是三缓冲。通常会导致较差的帧间隔。</translation>
+    </message>
+
+    <message>
+      <source>Super Resolution</source>
+      <translation>超分辨率</translation>
+    </message>
+    <message>
+      <source>Disabled (Default)</source>
+      <translation>禁用 (默认)</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+      <translation>在 Direct3D 12 中启用 NVIDIA DLSS 或 AMD FSR AI 超分辨率缩放。</translation>
+    </message>
+    <message>
+      <source>Quality</source>
+      <translation>质量</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>质量 (默认)</translation>
+    </message>
+    <message>
+      <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+      <translation>选择用于 DLSS / FSR 超分辨率的渲染分辨率预设。</translation>
+    </message>
+    <message>
+      <source>SR Sharpness</source>
+      <translation>超分辨率锐化</translation>
+    </message>
+    <message>
+      <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+      <translation>控制在 DLSS / FSR 超分辨率过程中应用的锐化强度。</translation>
+    </message>
+    <message>
+      <source>DLSS Model</source>
+      <translation>DLSS 模型</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (预设 K)</translation>
+    </message>
+    <message>
+      <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+      <translation>选择 NVIDIA DLSS 超分辨率使用的神经网络渲染预设。</translation>
+    </message>
+    <message>
+      <source>FSR Version</source>
+      <translation>FSR 版本</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>自动 (默认)</translation>
+    </message>
+    <message>
+      <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+      <translation>在自动选择、AMD FSR 3.1 或 AMD FSR 4.x 之间切换。</translation>
+    </message>
+    <message>
+      <source>Frame Generation</source>
+      <translation>帧生成</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+      <translation>在 Direct3D 12 中启用 NVIDIA DLSS 帧生成或 AMD FSR 帧生成。</translation>
+    </message>
+    <message>
+      <source>FG Multiplier</source>
+      <translation>帧生成倍率</translation>
+    </message>
+    <message>
+      <source>2x (Default)</source>
+      <translation>2x (默认)</translation>
+    </message>
+    <message>
+      <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+      <translation>选择 NVIDIA DLSS 多帧生成的目标帧率倍率（AMD FSR 支持 2x）。</translation>
+    </message>
+    <message>
+      <source>Motion Estimation</source>
+      <translation>运动估计</translation>
+    </message>
+    <message>
+      <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
+      <translation>选择如何为 DLSS 和 FSR 生成运动矢量（硬件 NVIDIA 光流或跨显卡的 GPU 计算光流）。</translation>
     </message>
   </context>
   <context>
@@ -20162,6 +20563,15 @@ The saves will not be recoverable.</source>
       <location filename="../Translations.cpp" line="647"/>
       <source>Downloading Files</source>
       <translation>正在下载文件</translation>
+    </message>
+
+    <message>
+      <source>PCSX2VISION</source>
+      <translation>PCSX2VISION</translation>
+    </message>
+    <message>
+      <source>&amp;About PCSX2VISION...</source>
+      <translation>关于 PCSX2VISION(&amp;A)...</translation>
     </message>
   </context>
   <context>

@@ -223,6 +223,27 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* settings_dialog, 
 	connect(m_post.shadeBoost, &QCheckBox::checkStateChanged, this, &GraphicsSettingsWidget::onShadeBoostChanged);
 	onShadeBoostChanged();
 
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrMode, "EmuCore/GS", "VisionSRMode",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_MODE));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrQuality, "EmuCore/GS", "VisionSRQuality",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_QUALITY));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrSharpness, m_post.resetVisionSrSharpness, "EmuCore/GS",
+		"VisionSRSharpness", Pcsx2Config::GSOptions::DEFAULT_VISION_SR_SHARPNESS);
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionDlssModel, "EmuCore/GS", "VisionDLSSModel",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_DLSS_MODEL));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionFsrVersion, "EmuCore/GS", "VisionFSRVersion",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_FSR_VERSION));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionFgMode, "EmuCore/GS", "VisionFGMode",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_FG_MODE));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionFgMultiplier, "EmuCore/GS", "VisionFGMultiplier",
+		Pcsx2Config::GSOptions::DEFAULT_VISION_FG_MULTIPLIER, 2);
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionOpticalFlowMode, "EmuCore/GS", "VisionOpticalFlowMode",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_OPTICAL_FLOW_MODE));
+
+	connect(m_post.visionSrMode, &QComboBox::currentIndexChanged, this, &GraphicsSettingsWidget::onVisionSettingsChanged);
+	connect(m_post.visionFgMode, &QComboBox::currentIndexChanged, this, &GraphicsSettingsWidget::onVisionSettingsChanged);
+	onVisionSettingsChanged();
+
 	//////////////////////////////////////////////////////////////////////////
 	// Advanced Settings
 	//////////////////////////////////////////////////////////////////////////
@@ -737,6 +758,23 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* settings_dialog, 
 
 		dialog()->registerWidgetHelp(m_post.tvShader, tr("TV Shader"), tr("None (Default)"),
 			tr("Applies a shader which replicates the visual effects of different styles of television sets."));
+
+		dialog()->registerWidgetHelp(m_post.visionSrMode, tr("Super Resolution"), tr("Disabled (Default)"),
+			tr("Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12."));
+		dialog()->registerWidgetHelp(m_post.visionSrQuality, tr("Quality"), tr("Quality (Default)"),
+			tr("Selects the render resolution preset for DLSS / FSR Super Resolution."));
+		dialog()->registerWidgetHelp(m_post.visionSrSharpness, tr("SR Sharpness"), tr("50%"),
+			tr("Controls the sharpening intensity applied during DLSS / FSR Super Resolution."));
+		dialog()->registerWidgetHelp(m_post.visionDlssModel, tr("DLSS Model"), tr("DLSS 4 (Preset K)"),
+			tr("Selects the neural render preset used by NVIDIA DLSS Super Resolution."));
+		dialog()->registerWidgetHelp(m_post.visionFsrVersion, tr("FSR Version"), tr("Auto (Default)"),
+			tr("Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x."));
+		dialog()->registerWidgetHelp(m_post.visionFgMode, tr("Frame Generation"), tr("Disabled (Default)"),
+			tr("Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12."));
+		dialog()->registerWidgetHelp(m_post.visionFgMultiplier, tr("FG Multiplier"), tr("2x (Default)"),
+			tr("Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x)."));
+		dialog()->registerWidgetHelp(m_post.visionOpticalFlowMode, tr("Motion Estimation"), tr("Auto (Default)"),
+			tr("Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow)."));
 	}
 
 	// Recording tab
@@ -931,6 +969,28 @@ void GraphicsSettingsWidget::onShadeBoostChanged()
 	m_post.resetShadeBoostGamma->setEnabled(enabled);
 	m_post.shadeBoostSaturation->setEnabled(enabled);
 	m_post.resetShadeBoostSaturation->setEnabled(enabled);
+}
+
+void GraphicsSettingsWidget::onVisionSettingsChanged()
+{
+	const int sr_mode = dialog()->getEffectiveIntValue(
+		"EmuCore/GS", "VisionSRMode", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_MODE));
+	const int fg_mode = dialog()->getEffectiveIntValue(
+		"EmuCore/GS", "VisionFGMode", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_FG_MODE));
+
+	const bool sr_enabled = (sr_mode != static_cast<int>(GSVisionSRMode::Disabled));
+	const bool is_dlss_sr = (sr_mode == static_cast<int>(GSVisionSRMode::DLSS));
+	const bool is_fsr_sr = (sr_mode == static_cast<int>(GSVisionSRMode::FSR));
+	const bool fg_enabled = (fg_mode != static_cast<int>(GSVisionFGMode::Disabled));
+	const bool is_dlss_fg = (fg_mode == static_cast<int>(GSVisionFGMode::DLSS));
+
+	m_post.visionSrQuality->setEnabled(sr_enabled);
+	m_post.visionSrSharpness->setEnabled(sr_enabled);
+	m_post.resetVisionSrSharpness->setEnabled(sr_enabled);
+	m_post.visionDlssModel->setEnabled(is_dlss_sr);
+	m_post.visionFsrVersion->setEnabled(is_fsr_sr);
+	m_post.visionFgMultiplier->setEnabled(is_dlss_fg);
+	m_post.visionOpticalFlowMode->setEnabled(sr_enabled || fg_enabled);
 }
 
 void GraphicsSettingsWidget::onTextureDumpChanged()
@@ -1128,6 +1188,14 @@ void GraphicsSettingsWidget::updateRendererDependentOptions()
 
 	if (m_advanced.rovBarriersVK)
 		m_advanced.rovBarriersVK->setDisabled(!is_hardware || !is_vk);
+
+#ifdef _WIN32
+	const bool supports_vision = (type == GSRendererType::DX12);
+#else
+	const bool supports_vision = false;
+#endif
+	if (m_post.visionGroup)
+		m_post.visionGroup->setEnabled(supports_vision);
 
 	// populate adapters
 	std::vector<GSAdapterInfo> adapters = GSGetAdapterInfo(type);

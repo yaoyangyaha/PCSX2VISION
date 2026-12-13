@@ -9,6 +9,7 @@
 #include "GS/Renderers/DX12/GSDevice12.h"
 #include "GS/Renderers/DX12/D3D12Builders.h"
 #include "GS/Renderers/DX12/D3D12ShaderCache.h"
+#include "GS/Renderers/DX12/Vision/GSVisionManager.h"
 #include "Host.h"
 #include "ShaderCacheVersion.h"
 
@@ -1078,6 +1079,12 @@ void GSDevice12::Destroy()
 		ExecuteCommandList(true);
 	}
 
+	if (m_vision_manager)
+	{
+		m_vision_manager->Shutdown(this);
+		m_vision_manager.reset();
+	}
+
 	DestroySwapChain();
 	DestroyResources();
 }
@@ -1568,6 +1575,7 @@ bool GSDevice12::CheckFeatures(const u32& vendor_id)
 	m_features.framebuffer_fetch = false;
 	m_features.stencil_buffer = true;
 	m_features.cas_sharpening = true;
+	m_features.vision_upscaling = true;
 	m_features.test_and_sample_depth = true;
 	m_features.vs_expand = !GSConfig.DisableVertexShaderExpand;
 	m_features.depth_feedback = false;
@@ -3611,6 +3619,66 @@ void GSDevice12::InvalidateCachedState()
 	m_tfx_textures_handle_gpu.Clear();
 	m_tfx_samplers_handle_gpu.Clear();
 	m_tfx_rt_textures_handle_gpu.Clear();
+}
+
+void GSDevice12::RestoreDescriptorHeapsAndState()
+{
+	CommandListResources& res = m_command_lists[m_current_command_list];
+	if (res.command_lists[1].list4)
+	{
+		ID3D12DescriptorHeap* heaps[2] = {
+			res.descriptor_allocator.GetDescriptorHeap(), res.sampler_allocator.GetDescriptorHeap()};
+		res.command_lists[1].list4->SetDescriptorHeaps(std::size(heaps), heaps);
+	}
+	InvalidateCachedState();
+}
+
+bool GSDevice12::VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect)
+{
+	if (!tex)
+		return false;
+
+	const u32 raw_dst_w = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_rect.z - draw_rect.x))));
+	const u32 raw_dst_h = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_rect.w - draw_rect.y))));
+	const u32 dst_w = std::max<u32>(32u, raw_dst_w & ~1u);
+	const u32 dst_h = std::max<u32>(32u, raw_dst_h & ~1u);
+
+	EndRenderPass();
+
+	if (!m_vision_manager)
+		m_vision_manager = std::make_unique<GSVisionManager>();
+
+	GSTexture12* out_tex = nullptr;
+	if (!m_vision_manager->RunSuperResolution(*this, static_cast<GSTexture12*>(tex), src_rect, dst_w, dst_h, out_tex) || !out_tex)
+		return false;
+
+	tex = out_tex;
+	src_rect = GSVector4i(0, 0, out_tex->GetWidth(), out_tex->GetHeight());
+	src_uv = GSVector4(0.0f, 0.0f, 1.0f, 1.0f);
+	return true;
+}
+
+u32 GSDevice12::VisionGenerateFrames(GSTexture* tex, const GSVector4& src_uv, const GSVector4& draw_rect, std::array<GSTexture*, 3>& out_frames)
+{
+	out_frames.fill(nullptr);
+	if (!tex)
+		return 0;
+
+	const u32 raw_work_w = static_cast<u32>(std::max(64, static_cast<int>(std::ceil(draw_rect.z - draw_rect.x))));
+	const u32 raw_work_h = static_cast<u32>(std::max(64, static_cast<int>(std::ceil(draw_rect.w - draw_rect.y))));
+	const u32 work_w = std::clamp<u32>(raw_work_w & ~1u, 64u, 3840u);
+	const u32 work_h = std::clamp<u32>(raw_work_h & ~1u, 64u, 2160u);
+
+	EndRenderPass();
+
+	if (!m_vision_manager)
+		m_vision_manager = std::make_unique<GSVisionManager>();
+
+	std::array<GSTexture12*, 3> gen_tex{};
+	const u32 count = m_vision_manager->RunFrameGeneration(*this, static_cast<GSTexture12*>(tex), src_uv, work_w, work_h, gen_tex);
+	for (u32 i = 0; i < count; ++i)
+		out_frames[i] = gen_tex[i];
+	return count;
 }
 
 void GSDevice12::SetVertexBuffer(D3D12_GPU_VIRTUAL_ADDRESS buffer, size_t size, size_t stride)

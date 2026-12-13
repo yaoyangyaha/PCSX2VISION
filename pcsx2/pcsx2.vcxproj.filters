@@ -214,6 +214,9 @@
     <Filter Include="System\Ps2\GS\Renderers\Direct3D12">
       <UniqueIdentifier>{3951f622-8975-4d9a-9bc0-65e6646b9416}</UniqueIdentifier>
     </Filter>
+    <Filter Include="System\Ps2\GS\Renderers\Direct3D12\Vision">
+      <UniqueIdentifier>{6e41c7d8-4a3b-4c56-9d21-8b5a7c3f01e2}</UniqueIdentifier>
+    </Filter>
     <Filter Include="System\Ps2\GS\Renderers\Direct3D11">
       <UniqueIdentifier>{6e0dc702-cb44-4a22-a595-4cbd335f31a4}</UniqueIdentifier>
     </Filter>
@@ -1262,6 +1265,24 @@
     <ClCompile Include="GS\Renderers\DX12\D3D12Builders.cpp">
       <Filter>System\Ps2\GS\Renderers\Direct3D12</Filter>
     </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\GSVisionManager.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionComputeShaders.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionDlssBackend.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionFsrBackend.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionNgxCore.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionOpticalFlow.cpp">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClCompile>
     <ClCompile Include="GS\Renderers\OpenGL\GLContextWGL.cpp">
       <Filter>System\Ps2\GS\Renderers\OpenGL</Filter>
     </ClCompile>
@@ -2204,6 +2225,36 @@
     </ClInclude>
     <ClInclude Include="GS\Renderers\DX12\D3D12Builders.h">
       <Filter>System\Ps2\GS\Renderers\Direct3D12</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\GSVisionManager.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionComputeShaders.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionDlssBackend.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionFfxApi.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionFsrBackend.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNgxApi.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNgxCore.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNvofApi.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionOpticalFlow.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionTypes.h">
+      <Filter>System\Ps2\GS\Renderers\Direct3D12\Vision</Filter>
     </ClInclude>
     <ClInclude Include="GS\Renderers\OpenGL\GLContextWGL.h">
       <Filter>System\Ps2\GS\Renderers\OpenGL</Filter>

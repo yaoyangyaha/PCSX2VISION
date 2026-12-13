@@ -320,7 +320,7 @@ void ImGuiManager::UpdateScale()
 void ImGuiManager::NewFrame()
 {
 	ImGuiIO& io = ImGui::GetIO();
-	io.DeltaTime = s_last_render_time.GetTimeSecondsAndReset();
+	io.DeltaTime = std::max(s_last_render_time.GetTimeSecondsAndReset(), 1.0e-5);
 
 	if (s_scale_changed)
 	{

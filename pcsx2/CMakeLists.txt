@@ -49,6 +49,28 @@ if(WIN32)
 		WIN32_LEAN_AND_MEAN
 		WIL_SUPPRESS_EXCEPTIONS
 	)
+
+	set(PCSX2VISION_DLSS_SDK_ROOT "" CACHE PATH "Optional path to NVIDIA DLSS SDK headers")
+	if(PCSX2VISION_DLSS_SDK_ROOT AND EXISTS "${PCSX2VISION_DLSS_SDK_ROOT}/include/nvsdk_ngx.h")
+		target_include_directories(PCSX2_FLAGS INTERFACE "${PCSX2VISION_DLSS_SDK_ROOT}/include")
+		target_compile_definitions(PCSX2_FLAGS INTERFACE PCSX2VISION_HAS_NGX_SDK_HEADERS=1)
+	endif()
+
+	set(PCSX2VISION_FIDELITYFX_SDK_ROOT "" CACHE PATH "Optional path to AMD FidelityFX SDK 2.x Kits/FidelityFX headers")
+	if(PCSX2VISION_FIDELITYFX_SDK_ROOT AND EXISTS "${PCSX2VISION_FIDELITYFX_SDK_ROOT}/api/include/ffx_api.h")
+		target_include_directories(PCSX2_FLAGS INTERFACE
+			"${PCSX2VISION_FIDELITYFX_SDK_ROOT}/api/include"
+			"${PCSX2VISION_FIDELITYFX_SDK_ROOT}/upscalers/include"
+			"${PCSX2VISION_FIDELITYFX_SDK_ROOT}/framegeneration/include"
+		)
+		target_compile_definitions(PCSX2_FLAGS INTERFACE PCSX2VISION_HAS_FFX_SDK_HEADERS=1)
+	endif()
+
+	set(PCSX2VISION_NVOF_SDK_ROOT "" CACHE PATH "Optional path to NVIDIA Optical Flow SDK headers")
+	if(PCSX2VISION_NVOF_SDK_ROOT AND EXISTS "${PCSX2VISION_NVOF_SDK_ROOT}/NvOFInterface/nvOpticalFlowCommon.h")
+		target_include_directories(PCSX2_FLAGS INTERFACE "${PCSX2VISION_NVOF_SDK_ROOT}/NvOFInterface")
+		target_compile_definitions(PCSX2_FLAGS INTERFACE PCSX2VISION_HAS_NVOF_SDK_HEADERS=1)
+	endif()
 endif(WIN32)
 
 option(BAKE_SHADERS_IN_CPP "Bake shaders into C++ source files" OFF)
@@ -703,6 +725,12 @@ if(WIN32)
 		GS/Renderers/DX12/D3D12StreamBuffer.cpp
 		GS/Renderers/DX12/GSDevice12.cpp
 		GS/Renderers/DX12/GSTexture12.cpp
+		GS/Renderers/DX12/Vision/GSVisionManager.cpp
+		GS/Renderers/DX12/Vision/VisionComputeShaders.cpp
+		GS/Renderers/DX12/Vision/VisionDlssBackend.cpp
+		GS/Renderers/DX12/Vision/VisionFsrBackend.cpp
+		GS/Renderers/DX12/Vision/VisionNgxCore.cpp
+		GS/Renderers/DX12/Vision/VisionOpticalFlow.cpp
 	)
 	list(APPEND pcsx2GSHeaders
 		GS/Renderers/DX11/D3D.h
@@ -715,6 +743,16 @@ if(WIN32)
 		GS/Renderers/DX12/D3D12StreamBuffer.h
 		GS/Renderers/DX12/GSDevice12.h
 		GS/Renderers/DX12/GSTexture12.h
+		GS/Renderers/DX12/Vision/GSVisionManager.h
+		GS/Renderers/DX12/Vision/VisionComputeShaders.h
+		GS/Renderers/DX12/Vision/VisionDlssBackend.h
+		GS/Renderers/DX12/Vision/VisionFfxApi.h
+		GS/Renderers/DX12/Vision/VisionFsrBackend.h
+		GS/Renderers/DX12/Vision/VisionNgxApi.h
+		GS/Renderers/DX12/Vision/VisionNgxCore.h
+		GS/Renderers/DX12/Vision/VisionNvofApi.h
+		GS/Renderers/DX12/Vision/VisionOpticalFlow.h
+		GS/Renderers/DX12/Vision/VisionTypes.h
 	)
 elseif(LINUX)
 	list(APPEND pcsx2USBSources
@@ -1467,6 +1505,8 @@ function(setup_main_executable target)
 
 	if(PCSX2_EXE_NAME)
 		set_target_properties(${target} PROPERTIES OUTPUT_NAME ${PCSX2_EXE_NAME})
+	elseif(target STREQUAL "pcsx2-qt")
+		set_target_properties(${target} PROPERTIES OUTPUT_NAME "PCSX2VISION")
 	endif()
 endfunction()
 

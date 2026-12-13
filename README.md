@@ -1,27 +1,46 @@
-# PCSX2
+# PCSX2VISION — PS2 emulation with NVIDIA DLSS and AMD FSR
 
-![Windows Build Status](https://img.shields.io/github/actions/workflow/status/PCSX2/pcsx2/windows_build_matrix.yml?label=%F0%9F%96%A5%EF%B8%8F%20Windows%20Builds)
-![Linux Build Status](https://img.shields.io/github/actions/workflow/status/PCSX2/pcsx2/linux_build_matrix.yml?label=%F0%9F%90%A7%20Linux%20Builds)
-![MacOS Build Status](https://img.shields.io/github/actions/workflow/status/PCSX2/pcsx2/macos_build_matrix.yml?label=%F0%9F%8D%8E%20MacOS%20Builds)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/1f7c0d75fec74d6daa6adb084e5b4f71)](https://app.codacy.com/gh/PCSX2/pcsx2/dashboard?utm_source=github.com&utm_medium=referral&utm_content=PCSX2/pcsx2&utm_campaign=Badge_Grade)
-[![Discord Server](https://img.shields.io/discord/309643527816609793?color=%235CA8FA&label=PCSX2%20Discord&logo=discord&logoColor=white)](https://discord.com/invite/TCz3t9k)
+**English** · [简体中文](README.zh-CN.md)
 
-PCSX2 is a free and open-source PlayStation 2 (PS2) emulator. Its purpose is to emulate the PS2's hardware, using a combination of MIPS CPU [Interpreters](<https://en.wikipedia.org/wiki/Interpreter_(computing)>), [Recompilers](https://en.wikipedia.org/wiki/Dynamic_recompilation) and a [Virtual Machine](https://en.wikipedia.org/wiki/Virtual_machine) which manages hardware states and PS2 system memory. This allows you to play PS2 games on your PC, with many additional features and benefits.
+PCSX2VISION is an independent Windows x64 fork of [PCSX2](https://github.com/PCSX2/pcsx2), the open-source PlayStation 2 emulator. It adds experimental super resolution and frame generation to the Direct3D 12 renderer. The integration draws on [Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) as a technical reference.
 
-## Project Details
+## What changes on screen
 
-PCSX2 has been in development for more than 20 years. Past versions could only run a few public domain game demos, but newer versions can run most games at full speed, including popular titles such as Final Fantasy X and Devil May Cry 3. Visit the [PCSX2 compatibility list](https://pcsx2.net/compat/) to check the latest compatibility status of games (with more than 2500 titles tested).
+- **Super resolution** uses NVIDIA DLSS or AMD FSR to reconstruct a higher-resolution image. Start with **Quality** or choose **Native AA** to smooth edges at the original resolution.
+- **Frame generation** inserts intermediate frames for smoother motion. It leaves game logic and input sampling at their original rates. You can choose it independently of super resolution.
+- **Motion estimation** tracks movement between rendered frames. **Auto** uses NVIDIA Optical Flow when available and falls back to GPU compute shaders.
 
-Installers and binaries for both stable and nightly builds are available from [our website](https://pcsx2.net/downloads/).
+PCSX2VISION estimates motion from the final image and uses a fixed depth value. Fast camera movements, subtitles and HUD elements can show ghosting. If that happens, try disabling frame generation first.
 
-## System Requirements
+## Get started on Windows x64
 
-PCSX2 supports Windows, Linux, and Mac platforms. Our [setup documentation page](https://pcsx2.net/docs/setup/requirements) contains additional details on software and hardware requirements.
+You need a Direct3D 12 GPU, a compatible driver and a [BIOS dumped from your own PS2](https://pcsx2.net/docs/setup/bios/). The [upstream compatibility list](https://pcsx2.net/compat/) covers base game emulation.
 
-Please note that a BIOS dump from a legitimately-owned PS2 console is required to use the emulator. For more information, visit [this page](https://pcsx2.net/docs/setup/bios/).
+1. Build the emulator using the steps below. Place the official runtime DLLs for your chosen features in the folders shown relative to `PCSX2VISION.exe`. The repository does not include these DLLs.
+2. Start `PCSX2VISION.exe` and select **Direct3D 12** under **Settings → Graphics → Renderer**.
+3. Open **Graphics → Post-Processing → AI Super Resolution & Frame Generation (PCSX2VISION)**. Both features are off by default. Enable super resolution first, then try frame generation.
 
-## Contributing / Building
+| Feature | Folder | Required DLLs |
+| --- | --- | --- |
+| DLSS Super Resolution | `vision/nvidia/` | `nvngx_dlss.dll` |
+| DLSS Frame Generation | `vision/nvidia/` | `nvngx_dlssg.dll` |
+| FSR Super Resolution | `vision/amd/` | `amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_upscaler_dx12.dll` |
+| FSR Frame Generation | `vision/amd/` | `amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_framegeneration_dx12.dll` |
 
-PCSX2 supports translation into other languages using [Crowdin](https://crowdin.com/project/pcsx2-emulator).
+DLSS Frame Generation requires a compatible GeForce RTX 40 series or newer GPU. On an RTX 3060 Ti, you can try DLSS Super Resolution with AMD FSR 2× frame generation. See the [configuration guide in Chinese](VISION_SETUP.md) for presets and per-game settings.
 
-See the [Contribution Guide](https://pcsx2.net/docs/contributing/) for more info on how to contribute.
+## Build from source
+
+Install Visual Studio with **Desktop development with C++**, a Windows SDK, CMake and Ninja. Extract the [PCSX2 Windows x64 dependencies](https://github.com/PCSX2/pcsx2-windows-dependencies/releases/tag/latest-windows-dependencies) into `deps/` so that `deps/bin/` and `deps/include/` exist. Run these commands from the repository root in an **x64 Native Tools Command Prompt**.
+
+```bat
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="%CD%\deps" -DDISABLE_ADVANCE_SIMD=ON
+cmake --build build --config Release
+cmake --install build --config Release
+```
+
+The installed executable is `bin\PCSX2VISION.exe`.
+
+## License
+
+PCSX2VISION continues under the [GNU GPL v3 or later](COPYING.GPLv3). Third-party runtime libraries have their own licenses.

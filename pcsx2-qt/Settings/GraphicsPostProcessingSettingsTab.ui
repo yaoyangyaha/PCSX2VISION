@@ -317,6 +317,280 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="visionGroup">
+     <property name="title">
+      <string>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</string>
+     </property>
+     <layout class="QGridLayout" name="visionGridLayout" columnstretch="0,1,0,1">
+      <item row="0" column="0">
+       <widget class="QLabel" name="visionSrModeLabel">
+        <property name="text">
+         <string>Super Resolution:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionSrMode</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="visionSrMode">
+        <item>
+         <property name="text">
+          <string>Disabled (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>NVIDIA DLSS</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>AMD FSR</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="visionSrQualityLabel">
+        <property name="text">
+         <string>Quality:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionSrQuality</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="visionSrQuality">
+        <item>
+         <property name="text">
+          <string>Native AA</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Quality (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Balanced</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Performance</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Ultra Performance</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="visionSrSharpnessLabel">
+        <property name="text">
+         <string>SR Sharpness:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionSrSharpness</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="visionSrSharpnessLayout">
+        <item>
+         <widget class="QSpinBox" name="visionSrSharpness">
+          <property name="suffix">
+           <string>%</string>
+          </property>
+          <property name="maximum">
+           <number>100</number>
+          </property>
+          <property name="value">
+           <number>50</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetVisionSrSharpness">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="visionDlssModelLabel">
+        <property name="text">
+         <string>DLSS Model:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionDlssModel</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QComboBox" name="visionDlssModel">
+        <item>
+         <property name="text">
+          <string>DLSS 4 (Preset K)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>DLSS 4.5 (Preset M)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>DLSS 4.5 Ultra Performance (Preset L)</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="visionFsrVersionLabel">
+        <property name="text">
+         <string>FSR Version:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionFsrVersion</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="visionFsrVersion">
+        <item>
+         <property name="text">
+          <string>Auto (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>FSR 3.1</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>FSR 4.x</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="2" column="2">
+       <widget class="QLabel" name="visionOpticalFlowLabel">
+        <property name="text">
+         <string>Motion Estimation:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionOpticalFlowMode</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="3">
+       <widget class="QComboBox" name="visionOpticalFlowMode">
+        <item>
+         <property name="text">
+          <string>Auto (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>NVIDIA Optical Flow</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>GPU Compute Optical Flow</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Disabled</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="visionFgModeLabel">
+        <property name="text">
+         <string>Frame Generation:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionFgMode</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="visionFgMode">
+        <item>
+         <property name="text">
+          <string>Disabled (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>NVIDIA DLSS Frame Generation</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>AMD FSR Frame Generation</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="3" column="2">
+       <widget class="QLabel" name="visionFgMultiplierLabel">
+        <property name="text">
+         <string>FG Multiplier:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionFgMultiplier</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="3">
+       <widget class="QComboBox" name="visionFgMultiplier">
+        <item>
+         <property name="text">
+          <string>2x (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>3x (DLSS MFG)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>4x (DLSS MFG)</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="4" column="0" colspan="4">
+       <widget class="QLabel" name="visionRuntimeHint">
+        <property name="text">
+         <string>Requires Direct3D 12 (or Auto on Windows). Place runtime DLLs in vision/nvidia/ (nvngx_dlss.dll, nvngx_dlssg.dll) or vision/amd/ (amd_fidelityfx_*_dx12.dll).</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
@@ -346,6 +620,15 @@
   <tabstop>resetShadeBoostGamma</tabstop>
   <tabstop>shadeBoostSaturation</tabstop>
   <tabstop>resetShadeBoostSaturation</tabstop>
+  <tabstop>visionSrMode</tabstop>
+  <tabstop>visionSrQuality</tabstop>
+  <tabstop>visionSrSharpness</tabstop>
+  <tabstop>resetVisionSrSharpness</tabstop>
+  <tabstop>visionDlssModel</tabstop>
+  <tabstop>visionFsrVersion</tabstop>
+  <tabstop>visionOpticalFlowMode</tabstop>
+  <tabstop>visionFgMode</tabstop>
+  <tabstop>visionFgMultiplier</tabstop>
  </tabstops>
  <resources/>
  <connections/>

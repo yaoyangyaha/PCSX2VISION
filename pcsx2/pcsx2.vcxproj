@@ -353,6 +353,12 @@
     <ClCompile Include="GS\Renderers\DX11\D3D.cpp" />
     <ClCompile Include="GS\Renderers\DX12\GSDevice12.cpp" />
     <ClCompile Include="GS\Renderers\DX12\GSTexture12.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\GSVisionManager.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionComputeShaders.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionDlssBackend.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionFsrBackend.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionNgxCore.cpp" />
+    <ClCompile Include="GS\Renderers\DX12\Vision\VisionOpticalFlow.cpp" />
     <ClCompile Include="GS\Renderers\HW\GSTextureReplacementLoaders.cpp" />
     <ClCompile Include="GS\Renderers\HW\GSTextureReplacements.cpp" />
     <ClCompile Include="GS\Renderers\Vulkan\GSDeviceVK.cpp">
@@ -801,6 +807,16 @@
     <ClInclude Include="GS\Renderers\DX11\D3D.h" />
     <ClInclude Include="GS\Renderers\DX12\GSDevice12.h" />
     <ClInclude Include="GS\Renderers\DX12\GSTexture12.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\GSVisionManager.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionComputeShaders.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionDlssBackend.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionFfxApi.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionFsrBackend.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNgxApi.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNgxCore.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionNvofApi.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionOpticalFlow.h" />
+    <ClInclude Include="GS\Renderers\DX12\Vision\VisionTypes.h" />
     <ClInclude Include="GS\Renderers\HW\GSTextureReplacements.h" />
     <ClInclude Include="GS\Renderers\Vulkan\GSDeviceVK.h">
       <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>

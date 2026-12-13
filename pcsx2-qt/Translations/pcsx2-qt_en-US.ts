@@ -102,6 +102,14 @@
             <numerusform>%n save states deleted.</numerusform>
         </translation>
     </message>
+    <message>
+        <source>PCSX2VISION</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;About PCSX2VISION...</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Patch</name>

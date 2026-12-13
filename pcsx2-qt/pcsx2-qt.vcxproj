@@ -32,7 +32,7 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
-    <TargetName>$(EXEString)</TargetName>
+    <TargetName>PCSX2VISION-$(ArchString)$(SSEString)$(ToolkitString)$(BuildString)</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>

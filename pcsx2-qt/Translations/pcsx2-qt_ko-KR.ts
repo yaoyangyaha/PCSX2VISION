@@ -59,6 +59,15 @@
       <source>File not found: %1</source>
       <translation>파일을 찾을 수 없음 : %1</translation>
     </message>
+
+    <message>
+      <source>About PCSX2VISION</source>
+      <translation>PCSX2VISION 정보</translation>
+    </message>
+    <message>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PCSX2VISION is a fork of PCSX2, a free and open-source PlayStation 2 (PS2) emulator, enhanced with NVIDIA DLSS and AMD FSR Super Resolution and Frame Generation. Its purpose is to emulate the PS2&apos;s hardware, using a combination of MIPS CPU Interpreters, Recompilers and a Virtual Machine which manages hardware states and PS2 system memory.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PCSX2VISION은 무료 오픈 소스 PlayStation 2 (PS2) 에뮬레이터인 PCSX2에 NVIDIA DLSS 및 AMD FSR 초해상도(Super Resolution)와 프레임 생성(Frame Generation) 기능을 통합한 포크 버전입니다. MIPS CPU 인터프리터, 리컴파일러 및 하드웨어 상태와 PS2 시스템 메모리를 관리하는 가상 머신의 조합을 사용하여 PS2 하드웨어를 에뮬레이션합니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
   </context>
   <context>
     <name>AchievementLoginDialog</name>
@@ -12568,6 +12577,143 @@ This action cannot be undone.</source>
       <source>Eject Card</source>
       <translation>카드 꺼내기</translation>
     </message>
+
+    <message>
+      <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+      <translation>AI 초해상도 및 프레임 생성 (PCSX2VISION)</translation>
+    </message>
+    <message>
+      <source>Super Resolution</source>
+      <translation>초해상도</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS</source>
+      <translation>NVIDIA DLSS</translation>
+    </message>
+    <message>
+      <source>AMD FSR</source>
+      <translation>AMD FSR</translation>
+    </message>
+    <message>
+      <source>Native AA</source>
+      <translation>네이티브 AA</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>품질 (기본값)</translation>
+    </message>
+    <message>
+      <source>Balanced</source>
+      <translation>균형</translation>
+    </message>
+    <message>
+      <source>Performance</source>
+      <translation>성능</translation>
+    </message>
+    <message>
+      <source>Ultra Performance</source>
+      <translation>울트라 성능</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (프리셋 K)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 (Preset M)</source>
+      <translation>DLSS 4.5 (프리셋 M)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+      <translation>DLSS 4.5 울트라 성능 (프리셋 L)</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>자동 (기본값)</translation>
+    </message>
+    <message>
+      <source>FSR 3.1</source>
+      <translation>FSR 3.1</translation>
+    </message>
+    <message>
+      <source>FSR 4.x</source>
+      <translation>FSR 4.x</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation</source>
+      <translation>NVIDIA DLSS 프레임 생성</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation</source>
+      <translation>AMD FSR 프레임 생성</translation>
+    </message>
+    <message>
+      <source>NVIDIA Optical Flow</source>
+      <translation>NVIDIA 옵티컬 플로우</translation>
+    </message>
+    <message>
+      <source>GPU Compute Optical Flow</source>
+      <translation>GPU 컴퓨트 옵티컬 플로우</translation>
+    </message>
+    <message>
+      <source>Quality</source>
+      <translation>품질</translation>
+    </message>
+    <message>
+      <source>SR Sharpness</source>
+      <translation>초해상도 선명도</translation>
+    </message>
+    <message>
+      <source>DLSS Model</source>
+      <translation>DLSS 모델</translation>
+    </message>
+    <message>
+      <source>FSR Version</source>
+      <translation>FSR 버전</translation>
+    </message>
+    <message>
+      <source>Frame Generation</source>
+      <translation>프레임 생성</translation>
+    </message>
+    <message>
+      <source>FG Multiplier</source>
+      <translation>FG 배율</translation>
+    </message>
+    <message>
+      <source>Motion Estimation</source>
+      <translation>모션 추정</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+      <translation>Direct3D 12에서 NVIDIA DLSS 또는 AMD FSR AI 업스케일링을 활성화합니다.</translation>
+    </message>
+    <message>
+      <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+      <translation>DLSS / FSR 초해상도에 사용할 렌더링 해상도 프리셋을 선택합니다.</translation>
+    </message>
+    <message>
+      <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+      <translation>DLSS / FSR 초해상도 처리 중 적용되는 선명도 강도를 조절합니다.</translation>
+    </message>
+    <message>
+      <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+      <translation>NVIDIA DLSS 초해상도에서 사용할 뉴럴 렌더링 프리셋을 선택합니다.</translation>
+    </message>
+    <message>
+      <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+      <translation>자동 선택, AMD FSR 3.1 또는 AMD FSR 4.x 중에서 선택합니다.</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+      <translation>Direct3D 12에서 NVIDIA DLSS 프레임 생성 또는 AMD FSR 프레임 생성을 활성화합니다.</translation>
+    </message>
+    <message>
+      <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+      <translation>NVIDIA DLSS 멀티 프레임 생성의 목표 프레임 레이트 배율을 선택합니다 (AMD FSR은 2x 지원).</translation>
+    </message>
+    <message>
+      <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
+      <translation>DLSS 및 FSR용 모션 벡터 생성 방식을 선택합니다 (하드웨어 NVIDIA 옵티컬 플로우 또는 GPU 범용 컴퓨트 옵티컬 플로우).</translation>
+    </message>
   </context>
   <context>
     <name>GS</name>
@@ -12742,6 +12888,47 @@ This action cannot be undone.</source>
 Do not request support, please upgrade your hardware/drivers first.</source>
       <translation>Direct3D 11 렌더러가 기능 수준 10.0으로 실행 중입니다. 이는 지원되지 않는 구성입니다.
 지원을 요청하지 마시고, 먼저 하드웨어/드라이버를 업그레이드하십시오.</translation>
+    </message>
+
+    <message>
+      <source>DLSS/FSR Super Resolution requires the Direct3D 12 graphics API.</source>
+      <translation>DLSS/FSR 초해상도 기능은 Direct3D 12 그래픽 API가 필요합니다.</translation>
+    </message>
+    <message>
+      <source>DLSS/FSR Frame Generation requires the Direct3D 12 graphics API.</source>
+      <translation>DLSS/FSR 프레임 생성 기능은 Direct3D 12 그래픽 API가 필요합니다.</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Super Resolution failed to initialize. Ensure an RTX GPU and nvngx_dlss.dll in vision/nvidia/ are available.</source>
+      <translation>NVIDIA DLSS 초해상도 초기화에 실패했습니다. RTX GPU 및 vision/nvidia/ 폴더 내 nvngx_dlss.dll 파일을 확인해 주세요.</translation>
+    </message>
+    <message>
+      <source>AMD FSR Super Resolution failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_upscaler_dx12.dll in vision/amd/.</source>
+      <translation>AMD FSR 초해상도 초기화에 실패했습니다. amd_fidelityfx_loader_dx12.dll 및 amd_fidelityfx_upscaler_dx12.dll 파일을 vision/amd/ 폴더에 배치해 주세요.</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation failed to initialize. Requires RTX 40/50 (or compatible driver with HAGS) and nvngx_dlssg.dll in vision/nvidia/.</source>
+      <translation>NVIDIA DLSS 프레임 생성 초기화에 실패했습니다. RTX 40/50(또는 HAGS가 활성화된 호환 드라이버) 및 vision/nvidia/ 폴더 내 nvngx_dlssg.dll 파일이 필요합니다.</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_framegeneration_dx12.dll in vision/amd/.</source>
+      <translation>AMD FSR 프레임 생성 초기화에 실패했습니다. amd_fidelityfx_loader_dx12.dll 및 amd_fidelityfx_framegeneration_dx12.dll 파일을 vision/amd/ 폴더에 배치해 주세요.</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: NVIDIA DLSS Super Resolution active ({}x{} -&gt; {}x{})</source>
+      <translation>PCSX2VISION: NVIDIA DLSS 초해상도 활성화 ({}x{} -&gt; {}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: AMD FSR Super Resolution active ({}x{} -&gt; {}x{})</source>
+      <translation>PCSX2VISION: AMD FSR 초해상도 활성화 ({}x{} -&gt; {}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: NVIDIA DLSS Frame Generation active ({}x{})</source>
+      <translation>PCSX2VISION: NVIDIA DLSS 프레임 생성 활성화 ({}x{})</translation>
+    </message>
+    <message>
+      <source>PCSX2VISION: AMD FSR Frame Generation active ({}x{})</source>
+      <translation>PCSX2VISION: AMD FSR 프레임 생성 활성화 ({}x{})</translation>
     </message>
   </context>
   <context>
@@ -15339,6 +15526,135 @@ Scanning recursively takes more time, but will identify files in subdirectories.
       <source>NxAGSS downsampling (Nx Automatic Grid SuperSampling)</source>
       <translation>NxAGSS 다운샘플링(N배 자동 그리드 슈퍼샘플링)</translation>
     </message>
+
+    <message>
+      <source>AI Super Resolution &amp; Frame Generation (PCSX2VISION)</source>
+      <translation>AI 초해상도 및 프레임 생성 (PCSX2VISION)</translation>
+    </message>
+    <message>
+      <source>Super Resolution:</source>
+      <translation>초해상도:</translation>
+    </message>
+    <message>
+      <source>Disabled (Default)</source>
+      <translation>비활성화 (기본값)</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS</source>
+      <translation>NVIDIA DLSS</translation>
+    </message>
+    <message>
+      <source>AMD FSR</source>
+      <translation>AMD FSR</translation>
+    </message>
+    <message>
+      <source>Quality:</source>
+      <translation>품질:</translation>
+    </message>
+    <message>
+      <source>Native AA</source>
+      <translation>네이티브 AA</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>품질 (기본값)</translation>
+    </message>
+    <message>
+      <source>Balanced</source>
+      <translation>균형</translation>
+    </message>
+    <message>
+      <source>Performance</source>
+      <translation>성능</translation>
+    </message>
+    <message>
+      <source>Ultra Performance</source>
+      <translation>울트라 성능</translation>
+    </message>
+    <message>
+      <source>SR Sharpness:</source>
+      <translation>초해상도 선명도:</translation>
+    </message>
+    <message>
+      <source>DLSS Model:</source>
+      <translation>DLSS 모델:</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (프리셋 K)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 (Preset M)</source>
+      <translation>DLSS 4.5 (프리셋 M)</translation>
+    </message>
+    <message>
+      <source>DLSS 4.5 Ultra Performance (Preset L)</source>
+      <translation>DLSS 4.5 울트라 성능 (프리셋 L)</translation>
+    </message>
+    <message>
+      <source>FSR Version:</source>
+      <translation>FSR 버전:</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>자동 (기본값)</translation>
+    </message>
+    <message>
+      <source>FSR 3.1</source>
+      <translation>FSR 3.1</translation>
+    </message>
+    <message>
+      <source>FSR 4.x</source>
+      <translation>FSR 4.x</translation>
+    </message>
+    <message>
+      <source>Motion Estimation:</source>
+      <translation>모션 추정:</translation>
+    </message>
+    <message>
+      <source>NVIDIA Optical Flow</source>
+      <translation>NVIDIA 옵티컬 플로우</translation>
+    </message>
+    <message>
+      <source>GPU Compute Optical Flow</source>
+      <translation>GPU 컴퓨트 옵티컬 플로우</translation>
+    </message>
+    <message>
+      <source>Disabled</source>
+      <translation>비활성화</translation>
+    </message>
+    <message>
+      <source>Frame Generation:</source>
+      <translation>프레임 생성:</translation>
+    </message>
+    <message>
+      <source>NVIDIA DLSS Frame Generation</source>
+      <translation>NVIDIA DLSS 프레임 생성</translation>
+    </message>
+    <message>
+      <source>AMD FSR Frame Generation</source>
+      <translation>AMD FSR 프레임 생성</translation>
+    </message>
+    <message>
+      <source>FG Multiplier:</source>
+      <translation>FG 배율:</translation>
+    </message>
+    <message>
+      <source>2x (Default)</source>
+      <translation>2x (기본값)</translation>
+    </message>
+    <message>
+      <source>3x (DLSS MFG)</source>
+      <translation>3x (DLSS 멀티 프레임 생성)</translation>
+    </message>
+    <message>
+      <source>4x (DLSS MFG)</source>
+      <translation>4x (DLSS 멀티 프레임 생성)</translation>
+    </message>
+    <message>
+      <source>Requires Direct3D 12 (or Auto on Windows). Place runtime DLLs in vision/nvidia/ (nvngx_dlss.dll, nvngx_dlssg.dll) or vision/amd/ (amd_fidelityfx_*_dx12.dll).</source>
+      <translation>Direct3D 12(또는 Windows의 자동 모드)가 필요합니다. 런타임 DLL을 vision/nvidia/(nvngx_dlss.dll, nvngx_dlssg.dll) 또는 vision/amd/(amd_fidelityfx_*_dx12.dll) 폴더에 배치하세요.</translation>
+    </message>
   </context>
   <context>
     <name>GraphicsSettingsHeader</name>
@@ -16823,6 +17139,91 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
       <location filename="../Settings/GraphicsSettingsWidget.cpp" line="769"/>
       <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
       <translation>사서함 표시에 대해 FIFO를 강제로 사용합니다. 즉, 삼중 버퍼링 대신 이중 버퍼링을 사용합니다. 일반적으로 프레임 속도가 저하됩니다.</translation>
+    </message>
+
+    <message>
+      <source>Super Resolution</source>
+      <translation>초해상도</translation>
+    </message>
+    <message>
+      <source>Disabled (Default)</source>
+      <translation>비활성화 (기본값)</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+      <translation>Direct3D 12에서 NVIDIA DLSS 또는 AMD FSR AI 업스케일링을 활성화합니다.</translation>
+    </message>
+    <message>
+      <source>Quality</source>
+      <translation>품질</translation>
+    </message>
+    <message>
+      <source>Quality (Default)</source>
+      <translation>품질 (기본값)</translation>
+    </message>
+    <message>
+      <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
+      <translation>DLSS / FSR 초해상도에 사용할 렌더링 해상도 프리셋을 선택합니다.</translation>
+    </message>
+    <message>
+      <source>SR Sharpness</source>
+      <translation>초해상도 선명도</translation>
+    </message>
+    <message>
+      <source>Controls the sharpening intensity applied during DLSS / FSR Super Resolution.</source>
+      <translation>DLSS / FSR 초해상도 처리 중 적용되는 선명도 강도를 조절합니다.</translation>
+    </message>
+    <message>
+      <source>DLSS Model</source>
+      <translation>DLSS 모델</translation>
+    </message>
+    <message>
+      <source>DLSS 4 (Preset K)</source>
+      <translation>DLSS 4 (프리셋 K)</translation>
+    </message>
+    <message>
+      <source>Selects the neural render preset used by NVIDIA DLSS Super Resolution.</source>
+      <translation>NVIDIA DLSS 초해상도에서 사용할 뉴럴 렌더링 프리셋을 선택합니다.</translation>
+    </message>
+    <message>
+      <source>FSR Version</source>
+      <translation>FSR 버전</translation>
+    </message>
+    <message>
+      <source>Auto (Default)</source>
+      <translation>자동 (기본값)</translation>
+    </message>
+    <message>
+      <source>Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x.</source>
+      <translation>자동 선택, AMD FSR 3.1 또는 AMD FSR 4.x 중에서 선택합니다.</translation>
+    </message>
+    <message>
+      <source>Frame Generation</source>
+      <translation>프레임 생성</translation>
+    </message>
+    <message>
+      <source>Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12.</source>
+      <translation>Direct3D 12에서 NVIDIA DLSS 프레임 생성 또는 AMD FSR 프레임 생성을 활성화합니다.</translation>
+    </message>
+    <message>
+      <source>FG Multiplier</source>
+      <translation>FG 배율</translation>
+    </message>
+    <message>
+      <source>2x (Default)</source>
+      <translation>2x (기본값)</translation>
+    </message>
+    <message>
+      <source>Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x).</source>
+      <translation>NVIDIA DLSS 멀티 프레임 생성의 목표 프레임 레이트 배율을 선택합니다 (AMD FSR은 2x 지원).</translation>
+    </message>
+    <message>
+      <source>Motion Estimation</source>
+      <translation>모션 추정</translation>
+    </message>
+    <message>
+      <source>Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow).</source>
+      <translation>DLSS 및 FSR용 모션 벡터 생성 방식을 선택합니다 (하드웨어 NVIDIA 옵티컬 플로우 또는 GPU 범용 컴퓨트 옵티컬 플로우).</translation>
     </message>
   </context>
   <context>
@@ -20155,6 +20556,15 @@ The saves will not be recoverable.</source>
       <location filename="../Translations.cpp" line="647"/>
       <source>Downloading Files</source>
       <translation>파일 내려받는 중</translation>
+    </message>
+
+    <message>
+      <source>PCSX2VISION</source>
+      <translation>PCSX2VISION</translation>
+    </message>
+    <message>
+      <source>&amp;About PCSX2VISION...</source>
+      <translation>PCSX2VISION 정보(&amp;A)...</translation>
     </message>
   </context>
   <context>

@@ -790,6 +790,15 @@ Pcsx2Config::GSOptions::GSOptions()
 	EnableVideoCaptureParameters = false;
 	EnableAudioCapture = true;
 	EnableAudioCaptureParameters = false;
+
+	VisionSRMode = DEFAULT_VISION_SR_MODE;
+	VisionSRQuality = DEFAULT_VISION_SR_QUALITY;
+	VisionDLSSModel = DEFAULT_VISION_DLSS_MODEL;
+	VisionFSRVersion = DEFAULT_VISION_FSR_VERSION;
+	VisionFGMode = DEFAULT_VISION_FG_MODE;
+	VisionOpticalFlowMode = DEFAULT_VISION_OPTICAL_FLOW_MODE;
+	VisionSR_Sharpness = DEFAULT_VISION_SR_SHARPNESS;
+	VisionFG_Multiplier = DEFAULT_VISION_FG_MULTIPLIER;
 }
 
 bool Pcsx2Config::GSOptions::operator==(const GSOptions& right) const
@@ -837,6 +846,12 @@ bool Pcsx2Config::GSOptions::OptionsAreEqual(const GSOptions& right) const
 		OpEqu(GSDumpCompression) &&
 		OpEqu(HWDownloadMode) &&
 		OpEqu(CASMode) &&
+		OpEqu(VisionSRMode) &&
+		OpEqu(VisionSRQuality) &&
+		OpEqu(VisionDLSSModel) &&
+		OpEqu(VisionFSRVersion) &&
+		OpEqu(VisionFGMode) &&
+		OpEqu(VisionOpticalFlowMode) &&
 		OpEqu(Dithering) &&
 		OpEqu(MaxAnisotropy) &&
 		OpEqu(SWExtraThreads) &&
@@ -869,6 +884,8 @@ bool Pcsx2Config::GSOptions::OptionsAreEqual(const GSOptions& right) const
 		OpEqu(DepthFeedbackMode) &&
 
 		OpEqu(CAS_Sharpness) &&
+		OpEqu(VisionSR_Sharpness) &&
+		OpEqu(VisionFG_Multiplier) &&
 		OpEqu(ShadeBoost_Brightness) &&
 		OpEqu(ShadeBoost_Contrast) &&
 		OpEqu(ShadeBoost_Saturation) &&
@@ -1072,6 +1089,15 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapIntEnumEx(HWDownloadMode, "HWDownloadMode");
 	SettingsWrapIntEnumEx(CASMode, "CASMode");
 	SettingsWrapBitfieldEx(CAS_Sharpness, "CASSharpness");
+	SettingsWrapIntEnumEx(VisionSRMode, "VisionSRMode");
+	SettingsWrapIntEnumEx(VisionSRQuality, "VisionSRQuality");
+	SettingsWrapBitfieldEx(VisionSR_Sharpness, "VisionSRSharpness");
+	SettingsWrapIntEnumEx(VisionDLSSModel, "VisionDLSSModel");
+	SettingsWrapIntEnumEx(VisionFSRVersion, "VisionFSRVersion");
+	SettingsWrapIntEnumEx(VisionFGMode, "VisionFGMode");
+	SettingsWrapBitfieldEx(VisionFG_Multiplier, "VisionFGMultiplier");
+	VisionFG_Multiplier = std::clamp<u8>(VisionFG_Multiplier, 2, 4);
+	SettingsWrapIntEnumEx(VisionOpticalFlowMode, "VisionOpticalFlowMode");
 	SettingsWrapBitfieldEx(Dithering, "dithering_ps2");
 	SettingsWrapBitfieldEx(MaxAnisotropy, "MaxAnisotropy");
 	SettingsWrapBitfieldEx(SWExtraThreads, "extrathreads");

@@ -670,6 +670,21 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 
 			const float blur_scale = FullscreenUI::GetBackgroundBlurScale();
 			m_background_blurred = blur_scale > 0.0f && g_gs_device->GaussianBlur(current, src_uv, draw_rect, blur_scale, true);
+			if (!m_background_blurred && GSConfig.VisionSRMode != GSVisionSRMode::Disabled)
+			{
+				static bool vision_sr_log_once = false;
+				if (g_gs_device->Features().vision_upscaling)
+				{
+					g_gs_device->VisionSuperResolution(current, src_rect, src_uv, draw_rect);
+				}
+				else if (!vision_sr_log_once)
+				{
+					Host::AddIconOSDMessage("VisionSRUnsupported", ICON_FA_TRIANGLE_EXCLAMATION,
+						TRANSLATE_SV("GS", "DLSS/FSR Super Resolution requires the Direct3D 12 graphics API."),
+						10.0f);
+					vision_sr_log_once = true;
+				}
+			}
 			if (!m_background_blurred && GSConfig.CASMode != GSCASMode::Disabled)
 			{
 				static bool cas_log_once = false;
@@ -691,16 +706,45 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 			}
 		}
 
+		std::array<GSTexture*, 3> vision_gen_frames{};
+		u32 vision_gen_count = 0;
+		if (current && !blank_frame && !m_background_blurred && GSConfig.VisionFGMode != GSVisionFGMode::Disabled)
+		{
+			static bool vision_fg_log_once = false;
+			if (g_gs_device->Features().vision_upscaling)
+			{
+				vision_gen_count = g_gs_device->VisionGenerateFrames(current, src_uv, draw_rect, vision_gen_frames);
+			}
+			else if (!vision_fg_log_once)
+			{
+				Host::AddIconOSDMessage("VisionFGUnsupported", ICON_FA_TRIANGLE_EXCLAMATION,
+					TRANSLATE_SV("GS", "DLSS/FSR Frame Generation requires the Direct3D 12 graphics API."),
+					10.0f);
+				vision_fg_log_once = true;
+			}
+		}
+
+		const u64 current_time = Common::Timer::GetCurrentValue();
+		const float shader_time = static_cast<float>(Common::Timer::ConvertValueToSeconds(current_time - m_shader_time_start));
+		const Filter present_filter = BilnIf(m_background_blurred || GSConfig.LinearPresent != GSPostBilinearMode::Off);
+		const GSVector4 full_uv(0.0f, 0.0f, 1.0f, 1.0f);
+
+		for (u32 gen_idx = 0; gen_idx < vision_gen_count; ++gen_idx)
+		{
+			if (vision_gen_frames[gen_idx] && BeginPresentFrame(false))
+			{
+				g_gs_device->PresentRect(vision_gen_frames[gen_idx], full_uv, nullptr, draw_rect,
+					s_tv_shader_indices[GSConfig.TVShader], shader_time, present_filter);
+				EndPresentFrame();
+			}
+		}
+
 		if (BeginPresentFrame(false))
 		{
 			if (current && !blank_frame)
 			{
-				const u64 current_time = Common::Timer::GetCurrentValue();
-				const float shader_time = static_cast<float>(Common::Timer::ConvertValueToSeconds(current_time - m_shader_time_start));
-
 				g_gs_device->PresentRect(current, src_uv, nullptr, draw_rect,
-					s_tv_shader_indices[GSConfig.TVShader], shader_time,
-					BilnIf(m_background_blurred || GSConfig.LinearPresent != GSPostBilinearMode::Off));
+					s_tv_shader_indices[GSConfig.TVShader], shader_time, present_filter);
 			}
 
 			EndPresentFrame();

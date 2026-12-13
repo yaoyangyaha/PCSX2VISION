@@ -3599,6 +3599,85 @@ void FullscreenUI::DrawGraphicsPostProcessingSettings(SettingsInterface* bsi)
 			s_tv_shaders, std::size(s_tv_shaders), true);
 	}
 
+	MenuHeading(FSUI_CSTR("AI Super Resolution & Frame Generation (PCSX2VISION)"));
+	{
+		static constexpr const char* s_vision_sr_modes[] = {
+			FSUI_NSTR("Disabled (Default)"),
+			FSUI_NSTR("NVIDIA DLSS"),
+			FSUI_NSTR("AMD FSR"),
+		};
+		static constexpr const char* s_vision_sr_qualities[] = {
+			FSUI_NSTR("Native AA"),
+			FSUI_NSTR("Quality (Default)"),
+			FSUI_NSTR("Balanced"),
+			FSUI_NSTR("Performance"),
+			FSUI_NSTR("Ultra Performance"),
+		};
+		static constexpr const char* s_vision_dlss_models[] = {
+			FSUI_NSTR("DLSS 4 (Preset K)"),
+			FSUI_NSTR("DLSS 4.5 (Preset M)"),
+			FSUI_NSTR("DLSS 4.5 Ultra Performance (Preset L)"),
+		};
+		static constexpr const char* s_vision_fsr_versions[] = {
+			FSUI_NSTR("Auto (Default)"),
+			FSUI_NSTR("FSR 3.1"),
+			FSUI_NSTR("FSR 4.x"),
+		};
+		static constexpr const char* s_vision_fg_modes[] = {
+			FSUI_NSTR("Disabled (Default)"),
+			FSUI_NSTR("NVIDIA DLSS Frame Generation"),
+			FSUI_NSTR("AMD FSR Frame Generation"),
+		};
+		static constexpr const char* s_vision_of_modes[] = {
+			FSUI_NSTR("Auto (Default)"),
+			FSUI_NSTR("NVIDIA Optical Flow"),
+			FSUI_NSTR("GPU Compute Optical Flow"),
+			FSUI_NSTR("Disabled"),
+		};
+
+		const int sr_mode = GetEffectiveIntSetting(bsi, "EmuCore/GS", "VisionSRMode", 0);
+		const int fg_mode = GetEffectiveIntSetting(bsi, "EmuCore/GS", "VisionFGMode", 0);
+		const bool sr_active = (sr_mode != static_cast<int>(GSVisionSRMode::Disabled));
+		const bool dlss_sr = (sr_mode == static_cast<int>(GSVisionSRMode::DLSS));
+		const bool fsr_sr = (sr_mode == static_cast<int>(GSVisionSRMode::FSR));
+		const bool fg_active = (fg_mode != static_cast<int>(GSVisionFGMode::Disabled));
+		const bool dlss_fg = (fg_mode == static_cast<int>(GSVisionFGMode::DLSS));
+
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_TV, "Super Resolution"),
+			FSUI_CSTR("Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12."), "EmuCore/GS", "VisionSRMode",
+			static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_MODE), s_vision_sr_modes, std::size(s_vision_sr_modes),
+			true);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_SLIDERS, "Quality"),
+			FSUI_CSTR("Selects the render resolution preset for DLSS / FSR Super Resolution."), "EmuCore/GS",
+			"VisionSRQuality", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_QUALITY),
+			s_vision_sr_qualities, std::size(s_vision_sr_qualities), sr_active);
+		DrawIntSpinBoxSetting(bsi, FSUI_ICONSTR(ICON_FA_PENCIL, "SR Sharpness"),
+			FSUI_CSTR("Controls the sharpening intensity applied during DLSS / FSR Super Resolution."), "EmuCore/GS",
+			"VisionSRSharpness", Pcsx2Config::GSOptions::DEFAULT_VISION_SR_SHARPNESS, 0, 100, 1, FSUI_CSTR("%d%%"),
+			sr_active);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_GEAR, "DLSS Model"),
+			FSUI_CSTR("Selects the neural render preset used by NVIDIA DLSS Super Resolution."), "EmuCore/GS",
+			"VisionDLSSModel", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_DLSS_MODEL),
+			s_vision_dlss_models, std::size(s_vision_dlss_models), dlss_sr);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_GEAR, "FSR Version"),
+			FSUI_CSTR("Selects between automatic selection, AMD FSR 3.1, or AMD FSR 4.x."), "EmuCore/GS",
+			"VisionFSRVersion", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_FSR_VERSION),
+			s_vision_fsr_versions, std::size(s_vision_fsr_versions), fsr_sr);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_FILM, "Frame Generation"),
+			FSUI_CSTR("Enables NVIDIA DLSS Frame Generation or AMD FSR Frame Generation in Direct3D 12."),
+			"EmuCore/GS", "VisionFGMode", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_FG_MODE),
+			s_vision_fg_modes, std::size(s_vision_fg_modes), true);
+		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_GAUGE_HIGH, "FG Multiplier"),
+			FSUI_CSTR("Selects the target frame rate multiplier for NVIDIA DLSS Multi-Frame Generation (AMD FSR supports 2x)."),
+			"EmuCore/GS", "VisionFGMultiplier", Pcsx2Config::GSOptions::DEFAULT_VISION_FG_MULTIPLIER, 2, 4, "%dx",
+			dlss_fg);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_ARROWS_LEFT_RIGHT, "Motion Estimation"),
+			FSUI_CSTR("Selects how motion vectors are generated for DLSS and FSR (hardware NVIDIA Optical Flow or vendor-agnostic GPU compute optical flow)."),
+			"EmuCore/GS", "VisionOpticalFlowMode",
+			static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_OPTICAL_FLOW_MODE), s_vision_of_modes,
+			std::size(s_vision_of_modes), sr_active || fg_active);
+	}
+
 	EndMenuButtons();
 }
 

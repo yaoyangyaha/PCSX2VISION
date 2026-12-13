@@ -412,6 +412,51 @@ enum class GSCASMode : u8
 	SharpenAndResize,
 };
 
+enum class GSVisionSRMode : u8
+{
+	Disabled = 0,
+	DLSS = 1,
+	FSR = 2,
+};
+
+enum class GSVisionSRQuality : u8
+{
+	NativeAA = 0,
+	Quality = 1,
+	Balanced = 2,
+	Performance = 3,
+	UltraPerformance = 4,
+};
+
+enum class GSVisionDLSSModel : u8
+{
+	PresetK = 0, // DLSS 4 Transformer
+	PresetM = 1, // DLSS 4.5 Transformer
+	PresetL = 2, // DLSS 4.5 Ultra Performance
+};
+
+enum class GSVisionFSRVersion : u8
+{
+	Auto = 0,
+	FSR31 = 1,
+	FSR4 = 2,
+};
+
+enum class GSVisionFGMode : u8
+{
+	Disabled = 0,
+	DLSS = 1,
+	FSR = 2,
+};
+
+enum class GSVisionOpticalFlowMode : u8
+{
+	Auto = 0,
+	NVOF = 1,
+	ComputeShader = 2,
+	Disabled = 3,
+};
+
 enum class GSHWAutoFlushLevel : u8
 {
 	Disabled,
@@ -722,6 +767,15 @@ struct Pcsx2Config
 		static constexpr FMVAspectRatioSwitchType DEFAULT_FMV_ASPECT_RATIO = FMVAspectRatioSwitchType::Off;
 		static constexpr GSCASMode DEFAULT_CAS_MODE = GSCASMode::Disabled;
 
+		static constexpr GSVisionSRMode DEFAULT_VISION_SR_MODE = GSVisionSRMode::Disabled;
+		static constexpr GSVisionSRQuality DEFAULT_VISION_SR_QUALITY = GSVisionSRQuality::Quality;
+		static constexpr u8 DEFAULT_VISION_SR_SHARPNESS = 50;
+		static constexpr GSVisionDLSSModel DEFAULT_VISION_DLSS_MODEL = GSVisionDLSSModel::PresetK;
+		static constexpr GSVisionFSRVersion DEFAULT_VISION_FSR_VERSION = GSVisionFSRVersion::Auto;
+		static constexpr GSVisionFGMode DEFAULT_VISION_FG_MODE = GSVisionFGMode::Disabled;
+		static constexpr u8 DEFAULT_VISION_FG_MULTIPLIER = 2;
+		static constexpr GSVisionOpticalFlowMode DEFAULT_VISION_OPTICAL_FLOW_MODE = GSVisionOpticalFlowMode::Auto;
+
 		static constexpr float DEFAULT_UPSCALE_MULTIPLIER = 1.0f;
 		static constexpr AccBlendLevel DEFAULT_BLENDING_ACCURACY = AccBlendLevel::Basic;
 		static constexpr BiFiltering DEFAULT_TEXTURE_FILTERING_MODE = BiFiltering::PS2;
@@ -875,6 +929,12 @@ struct Pcsx2Config
 		GSDumpCompressionMethod GSDumpCompression = GSDumpCompressionMethod::Zstandard;
 		GSHardwareDownloadMode HWDownloadMode = GSHardwareDownloadMode::Enabled;
 		GSCASMode CASMode = DEFAULT_CAS_MODE;
+		GSVisionSRMode VisionSRMode = DEFAULT_VISION_SR_MODE;
+		GSVisionSRQuality VisionSRQuality = DEFAULT_VISION_SR_QUALITY;
+		GSVisionDLSSModel VisionDLSSModel = DEFAULT_VISION_DLSS_MODEL;
+		GSVisionFSRVersion VisionFSRVersion = DEFAULT_VISION_FSR_VERSION;
+		GSVisionFGMode VisionFGMode = DEFAULT_VISION_FG_MODE;
+		GSVisionOpticalFlowMode VisionOpticalFlowMode = DEFAULT_VISION_OPTICAL_FLOW_MODE;
 		u8 Dithering = 2;
 		u8 MaxAnisotropy = 0;
 		u8 TVShader = 0;
@@ -902,6 +962,8 @@ struct Pcsx2Config
 		GSDepthFeedbackMode DepthFeedbackMode = GSDepthFeedbackMode::Auto;
 
 		u8 CAS_Sharpness = 50;
+		u8 VisionSR_Sharpness = DEFAULT_VISION_SR_SHARPNESS;
+		u8 VisionFG_Multiplier = DEFAULT_VISION_FG_MULTIPLIER;
 		u8 ShadeBoost_Brightness = DEFAULT_SHADEBOOST_BRIGHTNESS;
 		u8 ShadeBoost_Contrast = DEFAULT_SHADEBOOST_CONTRAST;
 		u8 ShadeBoost_Saturation = DEFAULT_SHADEBOOST_SATURATION;
