@@ -792,6 +792,7 @@ Pcsx2Config::GSOptions::GSOptions()
 	EnableAudioCaptureParameters = false;
 
 	VisionSRMode = DEFAULT_VISION_SR_MODE;
+	VisionSRTargetRes = DEFAULT_VISION_SR_TARGET_RES;
 	VisionSRQuality = DEFAULT_VISION_SR_QUALITY;
 	VisionDLSSModel = DEFAULT_VISION_DLSS_MODEL;
 	VisionFSRVersion = DEFAULT_VISION_FSR_VERSION;
@@ -847,6 +848,7 @@ bool Pcsx2Config::GSOptions::OptionsAreEqual(const GSOptions& right) const
 		OpEqu(HWDownloadMode) &&
 		OpEqu(CASMode) &&
 		OpEqu(VisionSRMode) &&
+		OpEqu(VisionSRTargetRes) &&
 		OpEqu(VisionSRQuality) &&
 		OpEqu(VisionDLSSModel) &&
 		OpEqu(VisionFSRVersion) &&
@@ -1090,6 +1092,7 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapIntEnumEx(CASMode, "CASMode");
 	SettingsWrapBitfieldEx(CAS_Sharpness, "CASSharpness");
 	SettingsWrapIntEnumEx(VisionSRMode, "VisionSRMode");
+	SettingsWrapIntEnumEx(VisionSRTargetRes, "VisionSRTargetRes");
 	SettingsWrapIntEnumEx(VisionSRQuality, "VisionSRQuality");
 	SettingsWrapBitfieldEx(VisionSR_Sharpness, "VisionSRSharpness");
 	SettingsWrapIntEnumEx(VisionDLSSModel, "VisionDLSSModel");

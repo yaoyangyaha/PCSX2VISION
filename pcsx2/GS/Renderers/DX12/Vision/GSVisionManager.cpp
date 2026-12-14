@@ -113,6 +113,11 @@ void GSVisionManager::Shutdown(GSDevice12* dev)
 		m_ngx_core.DestroyParameters(m_sr_ngx_params);
 		m_sr_ngx_params = nullptr;
 	}
+	if (m_sr_ngx_params_pass2)
+	{
+		m_ngx_core.DestroyParameters(m_sr_ngx_params_pass2);
+		m_sr_ngx_params_pass2 = nullptr;
+	}
 	if (m_fg_ngx_params)
 	{
 		m_ngx_core.DestroyParameters(m_fg_ngx_params);
@@ -203,17 +208,25 @@ void GSVisionManager::ReleaseSrResources(GSDevice12* dev)
 		dev->ExecuteCommandList(true);
 
 	m_dlss_sr.Release();
+	m_dlss_sr_pass2.Release();
 	m_fsr_sr.Release();
+	m_fsr_sr_pass2.Release();
 	m_sr_flow.Shutdown();
 
 	m_sr_src_copy.reset();
 	m_sr_color_linear.reset();
 	m_sr_depth.reset();
+	m_sr_mid_linear.reset();
+	m_sr_mid_depth.reset();
+	m_sr_mid_motion.reset();
 	m_sr_output_linear.reset();
 	m_sr_output_srgb.reset();
 	m_sr_src_copy_state = D3D12_RESOURCE_STATE_COMMON;
 	m_sr_color_linear_state = D3D12_RESOURCE_STATE_COMMON;
 	m_sr_depth_state = D3D12_RESOURCE_STATE_COMMON;
+	m_sr_mid_linear_state = D3D12_RESOURCE_STATE_COMMON;
+	m_sr_mid_depth_state = D3D12_RESOURCE_STATE_COMMON;
+	m_sr_mid_motion_state = D3D12_RESOURCE_STATE_COMMON;
 	m_sr_output_linear_state = D3D12_RESOURCE_STATE_COMMON;
 	m_sr_output_srgb_state = D3D12_RESOURCE_STATE_COMMON;
 
@@ -231,6 +244,8 @@ void GSVisionManager::ReleaseSrResources(GSDevice12* dev)
 	m_sr_src_copy_fmt = DXGI_FORMAT_UNKNOWN;
 	m_sr_render_w = 0;
 	m_sr_render_h = 0;
+	m_sr_mid_w = 0;
+	m_sr_mid_h = 0;
 	m_sr_upscale_w = 0;
 	m_sr_upscale_h = 0;
 	m_sr_ready = false;
@@ -282,10 +297,94 @@ void GSVisionManager::ReleaseFgResources(GSDevice12* dev)
 	m_osd_fg_active_notified = false;
 }
 
-bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 render_h, u32 upscale_w, u32 upscale_h)
+bool GSVisionManager::CreateSrPass(GSDevice12& dev,
+	ID3D12GraphicsCommandList* cmd_list,
+	Vision::SRMode mode,
+	Vision::SRQuality quality,
+	Vision::DLSSModel dlss_model,
+	Vision::FSRVersion fsr_ver,
+	u32 in_w,
+	u32 in_h,
+	u32 out_w,
+	u32 out_h,
+	Vision::VisionDlssSr& dlss_sr,
+	Vision::VisionFsrSr& fsr_sr,
+	NVSDK_NGX_Parameter*& ngx_params)
+{
+	if (mode == Vision::SRMode::DLSS)
+	{
+		if (EnsureNgxInitialized(dev))
+		{
+			if (!ngx_params)
+				ngx_params = m_ngx_core.AllocateParameters();
+			if (ngx_params)
+			{
+				Vision::VisionDlssSr::CreateDesc cdesc{};
+				cdesc.input_width = in_w;
+				cdesc.input_height = in_h;
+				cdesc.output_width = out_w;
+				cdesc.output_height = out_h;
+				cdesc.quality = quality;
+				cdesc.model = dlss_model;
+				return dlss_sr.Create(m_ngx_core, cmd_list, ngx_params, cdesc, &LogBridge);
+			}
+		}
+		return false;
+	}
+	if (mode == Vision::SRMode::FSR)
+	{
+		return fsr_sr.Initialize(
+			dev.GetDevice(), m_app_dir, m_data_dir, in_w, in_h, out_w, out_h, true, fsr_ver, &LogBridge);
+	}
+	return false;
+}
+
+bool GSVisionManager::EvaluateSrPass(ID3D12GraphicsCommandList* cmd_list,
+	Vision::SRMode mode,
+	Vision::VisionDlssSr& dlss_sr,
+	Vision::VisionFsrSr& fsr_sr,
+	NVSDK_NGX_Parameter* ngx_params,
+	ID3D12Resource* color,
+	ID3D12Resource* motion,
+	ID3D12Resource* depth,
+	ID3D12Resource* output,
+	u32 in_w,
+	u32 in_h,
+	u32 out_w,
+	u32 out_h,
+	bool reset,
+	float elapsed_ms,
+	float sharpness)
+{
+	if (mode == Vision::SRMode::DLSS)
+	{
+		Vision::VisionDlssSr::EvalDesc ed{};
+		ed.color = color;
+		ed.output = output;
+		ed.depth = depth;
+		ed.motion_vectors = motion;
+		ed.reset = reset;
+		ed.sharpness = sharpness;
+		return dlss_sr.Evaluate(cmd_list, ngx_params, ed);
+	}
+	if (mode == Vision::SRMode::FSR)
+	{
+		return fsr_sr.Evaluate(cmd_list, color, motion, depth, output, in_w, in_h, out_w, out_h, reset, elapsed_ms, sharpness);
+	}
+	return false;
+}
+
+bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev,
+	u32 render_w,
+	u32 render_h,
+	u32 mid_w,
+	u32 mid_h,
+	u32 upscale_w,
+	u32 upscale_h,
+	Vision::SRQuality effective_quality)
 {
 	const Vision::SRMode mode = ConvertSRMode(GSConfig.VisionSRMode);
-	const Vision::SRQuality quality = ConvertSRQuality(GSConfig.VisionSRQuality);
+	const Vision::SRQuality quality = effective_quality;
 	const Vision::DLSSModel dlss_model = ConvertDLSSModel(GSConfig.VisionDLSSModel);
 	const Vision::FSRVersion fsr_ver = ConvertFSRVersion(GSConfig.VisionFSRVersion);
 	const Vision::OpticalFlowMode of_mode = ConvertOFMode(GSConfig.VisionOpticalFlowMode);
@@ -294,8 +393,8 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 		(mode == Vision::SRMode::DLSS && dlss_model != m_active_dlss_model) ||
 		(mode == Vision::SRMode::FSR && fsr_ver != m_active_fsr_version) ||
 		(of_mode != m_active_sr_of_mode);
-	const bool size_changed =
-		(render_w != m_sr_render_w || render_h != m_sr_render_h || upscale_w != m_sr_upscale_w || upscale_h != m_sr_upscale_h);
+	const bool size_changed = (render_w != m_sr_render_w || render_h != m_sr_render_h ||
+		mid_w != m_sr_mid_w || mid_h != m_sr_mid_h || upscale_w != m_sr_upscale_w || upscale_h != m_sr_upscale_h);
 
 	if (config_changed)
 		m_osd_sr_warned = false;
@@ -321,6 +420,7 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 		return false;
 	}
 
+	const bool use_two_pass = (mid_w > 0 && mid_h > 0);
 	if (!CreateCommittedTexture(device, render_w, render_h, DXGI_FORMAT_R16G16B16A16_FLOAT,
 			D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_color_linear) ||
 		!CreateCommittedTexture(device, render_w, render_h, DXGI_FORMAT_R32_FLOAT,
@@ -329,6 +429,19 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 			D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_output_linear) ||
 		!CreateCommittedTexture(device, upscale_w, upscale_h, DXGI_FORMAT_R8G8B8A8_UNORM,
 			D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_output_srgb))
+	{
+		ReleaseSrResources(&dev);
+		m_sr_failed = true;
+		return false;
+	}
+
+	if (use_two_pass &&
+		(!CreateCommittedTexture(device, mid_w, mid_h, DXGI_FORMAT_R16G16B16A16_FLOAT,
+			 D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_mid_linear) ||
+		 !CreateCommittedTexture(device, mid_w, mid_h, DXGI_FORMAT_R32_FLOAT,
+			 D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_mid_depth) ||
+		 !CreateCommittedTexture(device, mid_w, mid_h, DXGI_FORMAT_R16G16_FLOAT,
+			 D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, m_sr_mid_motion)))
 	{
 		ReleaseSrResources(&dev);
 		m_sr_failed = true;
@@ -351,7 +464,7 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 		return false;
 	}
 
-	// Initialize constant depth texture (0.9f)
+	// Initialize constant depth texture(s) (0.9f)
 	ID3D12GraphicsCommandList* cmd_list = dev.GetCommandList().list4.get();
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_depth.get(), m_sr_depth_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
@@ -359,40 +472,37 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_depth.get(), m_sr_depth_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
 
-	bool ok = false;
-	if (mode == Vision::SRMode::DLSS)
+	if (use_two_pass)
 	{
-		if (EnsureNgxInitialized(dev))
-		{
-			if (!m_sr_ngx_params)
-				m_sr_ngx_params = m_ngx_core.AllocateParameters();
-			if (m_sr_ngx_params)
-			{
-				Vision::VisionDlssSr::CreateDesc cdesc{};
-				cdesc.input_width = render_w;
-				cdesc.input_height = render_h;
-				cdesc.output_width = upscale_w;
-				cdesc.output_height = upscale_h;
-				cdesc.quality = quality;
-				cdesc.model = dlss_model;
-				ok = m_dlss_sr.Create(m_ngx_core, cmd_list, m_sr_ngx_params, cdesc, &LogBridge);
-			}
-		}
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_mid_depth.get(), m_sr_mid_depth_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+		m_shaders.DispatchFillConstant(cmd_list, m_sr_mid_depth.get(), mid_w, mid_h, 0.9f, 0.0f, 0.0f, 1.0f);
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_mid_depth.get(), m_sr_mid_depth_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+	}
 
-		if (!ok && !m_osd_sr_warned)
+	const u32 pass1_out_w = use_two_pass ? mid_w : upscale_w;
+	const u32 pass1_out_h = use_two_pass ? mid_h : upscale_h;
+	const Vision::SRQuality pass1_quality = use_two_pass ? Vision::SRQuality::Quality : quality;
+	bool ok = CreateSrPass(dev, cmd_list, mode, pass1_quality, dlss_model, fsr_ver, render_w, render_h, pass1_out_w,
+		pass1_out_h, m_dlss_sr, m_fsr_sr, m_sr_ngx_params);
+	if (ok && use_two_pass)
+	{
+		ok = CreateSrPass(dev, cmd_list, mode, quality, dlss_model, fsr_ver, mid_w, mid_h, upscale_w, upscale_h,
+			m_dlss_sr_pass2, m_fsr_sr_pass2, m_sr_ngx_params_pass2);
+	}
+
+	if (!ok && !m_osd_sr_warned)
+	{
+		m_osd_sr_warned = true;
+		if (mode == Vision::SRMode::DLSS)
 		{
-			m_osd_sr_warned = true;
 			Host::AddIconOSDMessage("VisionDlssSrUnavailable", ICON_FA_TRIANGLE_EXCLAMATION,
 				TRANSLATE_SV("GS", "NVIDIA DLSS Super Resolution failed to initialize. Ensure an RTX GPU and nvngx_dlss.dll in vision/nvidia/ are available."),
 				10.0f);
 		}
-	}
-	else if (mode == Vision::SRMode::FSR)
-	{
-		ok = m_fsr_sr.Initialize(device, m_app_dir, m_data_dir, render_w, render_h, upscale_w, upscale_h, true, fsr_ver, &LogBridge);
-		if (!ok && !m_osd_sr_warned)
+		else if (mode == Vision::SRMode::FSR)
 		{
-			m_osd_sr_warned = true;
 			Host::AddIconOSDMessage("VisionFsrSrUnavailable", ICON_FA_TRIANGLE_EXCLAMATION,
 				TRANSLATE_SV("GS", "AMD FSR Super Resolution failed to initialize. Place amd_fidelityfx_loader_dx12.dll and amd_fidelityfx_upscaler_dx12.dll in vision/amd/."),
 				10.0f);
@@ -414,6 +524,8 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 
 	m_sr_render_w = render_w;
 	m_sr_render_h = render_h;
+	m_sr_mid_w = mid_w;
+	m_sr_mid_h = mid_h;
 	m_sr_upscale_w = upscale_w;
 	m_sr_upscale_h = upscale_h;
 	m_sr_ready = true;
@@ -422,18 +534,26 @@ bool GSVisionManager::EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 rend
 	if (!m_osd_sr_active_notified)
 	{
 		m_osd_sr_active_notified = true;
-		if (mode == Vision::SRMode::DLSS)
+		const char* backend_name = (mode == Vision::SRMode::DLSS) ? "NVIDIA DLSS" : "AMD FSR";
+		if (use_two_pass)
 		{
 			Host::AddIconOSDMessage("VisionActiveSR", ICON_FA_TV,
-				fmt::format(TRANSLATE_FS("GS", "PCSX2VISION: NVIDIA DLSS Super Resolution active ({}x{} -> {}x{})"),
-					render_w, render_h, upscale_w, upscale_h),
+				fmt::format("PCSX2VISION: {} 2-Pass SR ({}x{} -> {}x{} -> {}x{})",
+					backend_name, render_w, render_h, mid_w, mid_h, upscale_w, upscale_h),
+				5.0f);
+		}
+		else if (render_w == upscale_w && render_h == upscale_h)
+		{
+			Host::AddIconOSDMessage("VisionActiveSR", ICON_FA_TV,
+				fmt::format("PCSX2VISION: {} {} ({}x{})",
+					backend_name, (mode == Vision::SRMode::DLSS) ? "DLAA" : "Native AA", upscale_w, upscale_h),
 				5.0f);
 		}
 		else
 		{
 			Host::AddIconOSDMessage("VisionActiveSR", ICON_FA_TV,
-				fmt::format(TRANSLATE_FS("GS", "PCSX2VISION: AMD FSR Super Resolution active ({}x{} -> {}x{})"),
-					render_w, render_h, upscale_w, upscale_h),
+				fmt::format(TRANSLATE_FS("GS", "PCSX2VISION: {} Super Resolution active ({}x{} -> {}x{})"),
+					backend_name, render_w, render_h, upscale_w, upscale_h),
 				5.0f);
 		}
 	}
@@ -460,12 +580,16 @@ bool GSVisionManager::RunSuperResolution(GSDevice12& dev,
 
 	u32 render_w = src_crop_w;
 	u32 render_h = src_crop_h;
-	u32 upscale_w = aligned_dst_w;
-	u32 upscale_h = aligned_dst_h;
+	u32 mid_w = 0;
+	u32 mid_h = 0;
+	const u32 upscale_w = aligned_dst_w;
+	const u32 upscale_h = aligned_dst_h;
+	Vision::SRQuality effective_quality = quality;
 
-	if (quality == Vision::SRQuality::NativeAA)
+	if (quality == Vision::SRQuality::NativeAA || (src_crop_w >= aligned_dst_w && src_crop_h >= aligned_dst_h))
 	{
-		if (src_crop_w <= aligned_dst_w && src_crop_h <= aligned_dst_h)
+		if (quality == Vision::SRQuality::NativeAA && GSConfig.VisionSRTargetRes == GSVisionSRTargetRes::Window &&
+			src_crop_w <= aligned_dst_w && src_crop_h <= aligned_dst_h)
 		{
 			render_w = AlignEven(src_crop_w, 32u, aligned_dst_w);
 			render_h = AlignEven(src_crop_h, 32u, aligned_dst_h);
@@ -475,23 +599,44 @@ bool GSVisionManager::RunSuperResolution(GSDevice12& dev,
 			render_w = aligned_dst_w;
 			render_h = aligned_dst_h;
 		}
-		upscale_w = render_w;
-		upscale_h = render_h;
-	}
-	else if (src_crop_w >= aligned_dst_w || src_crop_h >= aligned_dst_h)
-	{
-		const float factor = QualityScaleFactor(quality);
-		render_w = AlignEven(static_cast<u32>(std::lround(static_cast<float>(aligned_dst_w) * factor)), 32u, aligned_dst_w);
-		render_h = AlignEven(static_cast<u32>(std::lround(static_cast<float>(aligned_dst_h) * factor)), 32u, aligned_dst_h);
+		effective_quality = Vision::SRQuality::NativeAA;
 	}
 	else
 	{
-		// Clamp minimum render dimensions to >= ceil(dst / 3) so >3x display scaling remains valid.
-		render_w = AlignEven(src_crop_w, std::max<u32>(32u, (aligned_dst_w + 2u) / 3u), aligned_dst_w);
-		render_h = AlignEven(src_crop_h, std::max<u32>(32u, (aligned_dst_h + 2u) / 3u), aligned_dst_h);
+		render_w = AlignEven(src_crop_w, 32u, aligned_dst_w);
+		render_h = AlignEven(src_crop_h, 32u, aligned_dst_h);
+
+		const float max_scale = std::max(
+			static_cast<float>(aligned_dst_w) / static_cast<float>(render_w),
+			static_cast<float>(aligned_dst_h) / static_cast<float>(render_h));
+		if (max_scale > 2.5f)
+		{
+			const u32 target_mid_w = static_cast<u32>(std::lround(std::sqrt(static_cast<double>(render_w) * aligned_dst_w)));
+			const u32 target_mid_h = static_cast<u32>(std::lround(std::sqrt(static_cast<double>(render_h) * aligned_dst_h)));
+			mid_w = AlignEven(
+				std::clamp<u32>(target_mid_w, render_w, std::min(aligned_dst_w, (render_w * 28u) / 10u)),
+				std::max<u32>(32u, (aligned_dst_w + 2u) / 3u), aligned_dst_w);
+			mid_h = AlignEven(
+				std::clamp<u32>(target_mid_h, render_h, std::min(aligned_dst_h, (render_h * 28u) / 10u)),
+				std::max<u32>(32u, (aligned_dst_h + 2u) / 3u), aligned_dst_h);
+
+			render_w = AlignEven(render_w, std::max<u32>(32u, (mid_w + 2u) / 3u), mid_w);
+			render_h = AlignEven(render_h, std::max<u32>(32u, (mid_h + 2u) / 3u), mid_h);
+
+			if (!(mid_w > render_w && mid_w < aligned_dst_w && mid_h > render_h && mid_h < aligned_dst_h))
+			{
+				mid_w = 0;
+				mid_h = 0;
+				render_w = AlignEven(src_crop_w, std::max<u32>(32u, (aligned_dst_w + 2u) / 3u), aligned_dst_w);
+				render_h = AlignEven(src_crop_h, std::max<u32>(32u, (aligned_dst_h + 2u) / 3u), aligned_dst_h);
+			}
+		}
 	}
 
-	if (!EnsureSrConfigured(dev, render_w, render_h, upscale_w, upscale_h))
+	const u32 final_upscale_w = (effective_quality == Vision::SRQuality::NativeAA) ? render_w : upscale_w;
+	const u32 final_upscale_h = (effective_quality == Vision::SRQuality::NativeAA) ? render_h : upscale_h;
+
+	if (!EnsureSrConfigured(dev, render_w, render_h, mid_w, mid_h, final_upscale_w, final_upscale_h, effective_quality))
 		return false;
 
 	if (m_active_sr_mode == Vision::SRMode::DLSS && m_dlss_sr.IsBypass())
@@ -562,30 +707,39 @@ bool GSVisionManager::RunSuperResolution(GSDevice12& dev,
 		return false;
 	}
 
+	const bool use_two_pass = (m_sr_mid_w > 0 && m_sr_mid_h > 0);
+	ID3D12Resource* pass1_out = use_two_pass ? m_sr_mid_linear.get() : m_sr_output_linear.get();
+	D3D12_RESOURCE_STATES& pass1_out_state = use_two_pass ? m_sr_mid_linear_state : m_sr_output_linear_state;
+
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_color_linear.get(), m_sr_color_linear_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_depth.get(), m_sr_depth_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
-	Vision::VisionComputeShaders::Transition(
-		cmd_list, m_sr_output_linear.get(), m_sr_output_linear_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+	Vision::VisionComputeShaders::Transition(cmd_list, pass1_out, pass1_out_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 
-	bool eval_ok = false;
 	const float sharpness = static_cast<float>(GSConfig.VisionSR_Sharpness) * 0.01f;
-	if (m_active_sr_mode == Vision::SRMode::DLSS)
+	const float pass1_fsr_sharpness = (!use_two_pass && m_active_sr_mode == Vision::SRMode::FSR) ? sharpness : 0.0f;
+	bool eval_ok = EvaluateSrPass(cmd_list, m_active_sr_mode, m_dlss_sr, m_fsr_sr, m_sr_ngx_params, m_sr_color_linear.get(),
+		motion_res, m_sr_depth.get(), pass1_out, render_w, render_h, use_two_pass ? m_sr_mid_w : final_upscale_w,
+		use_two_pass ? m_sr_mid_h : final_upscale_h, reset_history, elapsed_ms, pass1_fsr_sharpness);
+
+	if (eval_ok && use_two_pass)
 	{
-		Vision::VisionDlssSr::EvalDesc ed{};
-		ed.color = m_sr_color_linear.get();
-		ed.output = m_sr_output_linear.get();
-		ed.depth = m_sr_depth.get();
-		ed.motion_vectors = motion_res;
-		ed.reset = reset_history;
-		ed.sharpness = sharpness;
-		eval_ok = m_dlss_sr.Evaluate(cmd_list, m_sr_ngx_params, ed);
-	}
-	else if (m_active_sr_mode == Vision::SRMode::FSR)
-	{
-		eval_ok = m_fsr_sr.Evaluate(cmd_list, m_sr_color_linear.get(), motion_res, m_sr_depth.get(),
-			m_sr_output_linear.get(), render_w, render_h, upscale_w, upscale_h, reset_history, elapsed_ms, sharpness);
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_mid_motion.get(), m_sr_mid_motion_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+		m_shaders.DispatchScaleMotion(cmd_list, motion_res, m_sr_mid_motion.get(), render_w, render_h, m_sr_mid_w, m_sr_mid_h);
+
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_mid_linear.get(), m_sr_mid_linear_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_mid_motion.get(), m_sr_mid_motion_state, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
+		Vision::VisionComputeShaders::Transition(
+			cmd_list, m_sr_output_linear.get(), m_sr_output_linear_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+
+		const float pass2_fsr_sharpness = (m_active_sr_mode == Vision::SRMode::FSR) ? sharpness : 0.0f;
+		eval_ok = EvaluateSrPass(cmd_list, m_active_sr_mode, m_dlss_sr_pass2, m_fsr_sr_pass2, m_sr_ngx_params_pass2,
+			m_sr_mid_linear.get(), m_sr_mid_motion.get(), m_sr_mid_depth.get(), m_sr_output_linear.get(), m_sr_mid_w,
+			m_sr_mid_h, final_upscale_w, final_upscale_h, reset_history, elapsed_ms, pass2_fsr_sharpness);
 	}
 
 	m_sr_flow.AdvanceFrame();
@@ -601,7 +755,8 @@ bool GSVisionManager::RunSuperResolution(GSDevice12& dev,
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_output_srgb.get(), m_sr_output_srgb_state, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 
-	m_shaders.DispatchLinearToSrgb(cmd_list, m_sr_output_linear.get(), m_sr_output_srgb.get(), upscale_w, upscale_h);
+	m_shaders.DispatchLinearToSrgb(cmd_list, m_sr_output_linear.get(), m_sr_output_srgb.get(), final_upscale_w, final_upscale_h,
+		(m_active_sr_mode == Vision::SRMode::DLSS) ? sharpness : 0.0f);
 
 	Vision::VisionComputeShaders::Transition(
 		cmd_list, m_sr_output_srgb.get(), m_sr_output_srgb_state, D3D12_RESOURCE_STATE_COPY_SOURCE);

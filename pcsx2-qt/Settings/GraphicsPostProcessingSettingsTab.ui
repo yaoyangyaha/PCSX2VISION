@@ -352,6 +352,50 @@
        </widget>
       </item>
       <item row="0" column="2">
+       <widget class="QLabel" name="visionSrTargetResLabel">
+        <property name="text">
+         <string>Target Resolution:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionSrTargetRes</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="visionSrTargetRes">
+        <item>
+         <property name="text">
+          <string>Window / Display (Auto)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1080p (Full HD)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1440p (2K QHD)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2160p (4K UHD)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2x Source</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>3x Source</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
        <widget class="QLabel" name="visionSrQualityLabel">
         <property name="text">
          <string>Quality:</string>
@@ -361,7 +405,7 @@
         </property>
        </widget>
       </item>
-      <item row="0" column="3">
+      <item row="1" column="1">
        <widget class="QComboBox" name="visionSrQuality">
         <item>
          <property name="text">
@@ -390,7 +434,7 @@
         </item>
        </widget>
       </item>
-      <item row="1" column="0">
+      <item row="1" column="2">
        <widget class="QLabel" name="visionSrSharpnessLabel">
         <property name="text">
          <string>SR Sharpness:</string>
@@ -400,7 +444,7 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
+      <item row="1" column="3">
        <layout class="QHBoxLayout" name="visionSrSharpnessLayout">
         <item>
          <widget class="QSpinBox" name="visionSrSharpness">
@@ -427,7 +471,7 @@
         </item>
        </layout>
       </item>
-      <item row="1" column="2">
+      <item row="2" column="0">
        <widget class="QLabel" name="visionDlssModelLabel">
         <property name="text">
          <string>DLSS Model:</string>
@@ -437,7 +481,7 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="3">
+      <item row="2" column="1">
        <widget class="QComboBox" name="visionDlssModel">
         <item>
          <property name="text">
@@ -456,7 +500,7 @@
         </item>
        </widget>
       </item>
-      <item row="2" column="0">
+      <item row="2" column="2">
        <widget class="QLabel" name="visionFsrVersionLabel">
         <property name="text">
          <string>FSR Version:</string>
@@ -466,7 +510,7 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="1">
+      <item row="2" column="3">
        <widget class="QComboBox" name="visionFsrVersion">
         <item>
          <property name="text">
@@ -481,40 +525,6 @@
         <item>
          <property name="text">
           <string>FSR 4.x</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-      <item row="2" column="2">
-       <widget class="QLabel" name="visionOpticalFlowLabel">
-        <property name="text">
-         <string>Motion Estimation:</string>
-        </property>
-        <property name="buddy">
-         <cstring>visionOpticalFlowMode</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="3">
-       <widget class="QComboBox" name="visionOpticalFlowMode">
-        <item>
-         <property name="text">
-          <string>Auto (Default)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>NVIDIA Optical Flow</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>GPU Compute Optical Flow</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Disabled</string>
          </property>
         </item>
        </widget>
@@ -577,7 +587,41 @@
         </item>
        </widget>
       </item>
-      <item row="4" column="0" colspan="4">
+      <item row="4" column="0">
+       <widget class="QLabel" name="visionOpticalFlowLabel">
+        <property name="text">
+         <string>Motion Estimation:</string>
+        </property>
+        <property name="buddy">
+         <cstring>visionOpticalFlowMode</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QComboBox" name="visionOpticalFlowMode">
+        <item>
+         <property name="text">
+          <string>Auto (Default)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>NVIDIA Optical Flow</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>GPU Compute Optical Flow</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Disabled</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="5" column="0" colspan="4">
        <widget class="QLabel" name="visionRuntimeHint">
         <property name="text">
          <string>Requires Direct3D 12 (or Auto on Windows). Place runtime DLLs in vision/nvidia/ (nvngx_dlss.dll, nvngx_dlssg.dll) or vision/amd/ (amd_fidelityfx_*_dx12.dll).</string>
@@ -621,14 +665,15 @@
   <tabstop>shadeBoostSaturation</tabstop>
   <tabstop>resetShadeBoostSaturation</tabstop>
   <tabstop>visionSrMode</tabstop>
+  <tabstop>visionSrTargetRes</tabstop>
   <tabstop>visionSrQuality</tabstop>
   <tabstop>visionSrSharpness</tabstop>
   <tabstop>resetVisionSrSharpness</tabstop>
   <tabstop>visionDlssModel</tabstop>
   <tabstop>visionFsrVersion</tabstop>
-  <tabstop>visionOpticalFlowMode</tabstop>
   <tabstop>visionFgMode</tabstop>
   <tabstop>visionFgMultiplier</tabstop>
+  <tabstop>visionOpticalFlowMode</tabstop>
  </tabstops>
  <resources/>
  <connections/>

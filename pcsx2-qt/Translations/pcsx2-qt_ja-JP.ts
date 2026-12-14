@@ -12590,6 +12590,34 @@ This action cannot be undone.</source>
       <translation>超解像</translation>
     </message>
     <message>
+      <source>Target Resolution</source>
+      <translation>ターゲット解像度</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>ウィンドウ / 表示解像度 (自動)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (フル HD)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K QHD)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K UHD)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>ソース 2 倍</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>ソース 3 倍</translation>
+    </message>
+    <message>
       <source>NVIDIA DLSS</source>
       <translation>NVIDIA DLSS</translation>
     </message>
@@ -15551,6 +15579,34 @@ Scanning recursively takes more time, but will identify files in subdirectories.
       <translation>AMD FSR</translation>
     </message>
     <message>
+      <source>Target Resolution:</source>
+      <translation>ターゲット解像度:</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>ウィンドウ / 表示解像度 (自動)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (フル HD)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K QHD)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K UHD)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>ソース 2 倍</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>ソース 3 倍</translation>
+    </message>
+    <message>
       <source>Quality:</source>
       <translation>品質:</translation>
     </message>
@@ -17155,6 +17211,10 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
     <message>
       <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
       <translation>Direct3D 12 で NVIDIA DLSS または AMD FSR AI アップスケールを有効にします。</translation>
+    </message>
+    <message>
+      <source>Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K).</source>
+      <translation>AI 超解像の出力解像度を選択します（元の PS2 映像を直接 2160p 4K までアップスケールできます）。</translation>
     </message>
     <message>
       <source>Quality</source>

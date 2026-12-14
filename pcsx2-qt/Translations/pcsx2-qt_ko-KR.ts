@@ -12587,6 +12587,34 @@ This action cannot be undone.</source>
       <translation>초해상도</translation>
     </message>
     <message>
+      <source>Target Resolution</source>
+      <translation>목표 해상도</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>창 / 디스플레이 (자동)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (Full HD)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K QHD)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K UHD)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>원본 2배</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>원본 3배</translation>
+    </message>
+    <message>
       <source>NVIDIA DLSS</source>
       <translation>NVIDIA DLSS</translation>
     </message>
@@ -15548,6 +15576,34 @@ Scanning recursively takes more time, but will identify files in subdirectories.
       <translation>AMD FSR</translation>
     </message>
     <message>
+      <source>Target Resolution:</source>
+      <translation>목표 해상도:</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>창 / 디스플레이 (자동)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (Full HD)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K QHD)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K UHD)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>원본 2배</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>원본 3배</translation>
+    </message>
+    <message>
       <source>Quality:</source>
       <translation>품질:</translation>
     </message>
@@ -17152,6 +17208,10 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
     <message>
       <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
       <translation>Direct3D 12에서 NVIDIA DLSS 또는 AMD FSR AI 업스케일링을 활성화합니다.</translation>
+    </message>
+    <message>
+      <source>Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K).</source>
+      <translation>AI 초해상도 출력 해상도를 선택합니다(원본 PS2 화면을 2160p 4K까지 직접 업스케일 가능).</translation>
     </message>
     <message>
       <source>Quality</source>

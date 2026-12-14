@@ -1025,11 +1025,13 @@ void EmuThread::updatePerformanceMetrics(bool force)
 	const float gpu_usage = std::round(PerformanceMetrics::GetGPUUsage());
 	const float gfps = std::round(PerformanceMetrics::GetInternalFPS());
 	const float vfps = std::round(PerformanceMetrics::GetFPS());
+	const float fg_fps = std::round(PerformanceMetrics::GetVisionOutputFPS());
 	int iwidth, iheight;
 	GSgetInternalResolution(&iwidth, &iheight);
 
 	if (iwidth != m_last_internal_width || iheight != m_last_internal_height || upscale != m_last_upscale ||
-		speed != m_last_speed || gpu_usage != m_last_gpu_usage || gfps != m_last_game_fps || vfps != m_last_video_fps || renderer != m_last_renderer ||
+		speed != m_last_speed || gpu_usage != m_last_gpu_usage || gfps != m_last_game_fps || vfps != m_last_video_fps ||
+		fg_fps != m_last_vision_output_fps || renderer != m_last_renderer ||
 		volume != m_last_volume || muted != m_last_muted || force)
 	{
 
@@ -1078,19 +1080,36 @@ void EmuThread::updatePerformanceMetrics(bool force)
 			m_last_gpu_usage = gpu_usage;
 		}
 
-		if (gfps != m_last_game_fps || force)
+		if (gfps != m_last_game_fps || fg_fps != m_last_vision_output_fps || force)
 		{
+			QString fps_text;
+			if (fg_fps > 0.0f)
+			{
+				fps_text = (gfps == 0.0f)
+					? QStringLiteral("FPS: %1 [FG]").arg(fg_fps, 0, 'f', 0)
+					: QStringLiteral("FPS: %1 -> %2 [FG]").arg(gfps, 0, 'f', 0).arg(fg_fps, 0, 'f', 0);
+			}
+			else
+			{
+				fps_text = (gfps == 0.0f) ? tr("FPS: N/A") : tr("FPS: %1").arg(gfps, 0, 'f', 0);
+			}
 			QMetaObject::invokeMethod(g_main_window, "setStatusFPSText", Qt::QueuedConnection,
-				Q_ARG(const QString&, gfps == 0 ? tr("FPS: N/A") : tr("FPS: %1").arg(gfps, 0, 'f', 0)));
+				Q_ARG(const QString&, fps_text));
 			m_last_game_fps = gfps;
 		}
 
-		if (vfps != m_last_video_fps || force)
+		if (vfps != m_last_video_fps || fg_fps != m_last_vision_output_fps || force)
 		{
+			QString vps_text;
+			if (fg_fps > 0.0f)
+				vps_text = QStringLiteral("VPS: %1 -> %2").arg(vfps, 0, 'f', 0).arg(fg_fps, 0, 'f', 0);
+			else
+				vps_text = (vfps == 0.0f) ? tr("VPS: N/A") : tr("VPS: %1").arg(vfps, 0, 'f', 0);
 			QMetaObject::invokeMethod(g_main_window, "setStatusVPSText", Qt::QueuedConnection,
-				Q_ARG(const QString&, vfps == 0 ? tr("VPS: N/A") : tr("VPS: %1").arg(vfps, 0, 'f', 0)));
+				Q_ARG(const QString&, vps_text));
 			m_last_video_fps = vfps;
 		}
+		m_last_vision_output_fps = fg_fps;
 
 		if (speed != m_last_speed || force)
 		{

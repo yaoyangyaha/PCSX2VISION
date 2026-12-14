@@ -125,3 +125,27 @@ CMakeSettings.json
 /ci-artifacts/
 /out/
 /.cache/
+
+# PCSX2VISION build artifacts & runtime libraries
+/bin/PCSX2VISION*
+/bin/updater*
+/bin/vision/
+/bin/D3D12/
+/bin/QtPlugins/
+/bin/**/*.qm
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.pch
+*.ipch
+*.lastbuildstate
+.ninja_deps
+.ninja_log
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+ngx_cache/
+nvngx_dlss*.log

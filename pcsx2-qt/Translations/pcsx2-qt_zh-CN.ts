@@ -12591,6 +12591,34 @@ This action cannot be undone.</source>
       <translation>超分辨率</translation>
     </message>
     <message>
+      <source>Target Resolution</source>
+      <translation>目标分辨率</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>窗口 / 显示分辨率 (自动)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (全高清)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K 超清)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K 超高清)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>2x 原画面尺寸</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>3x 原画面尺寸</translation>
+    </message>
+    <message>
       <source>NVIDIA DLSS</source>
       <translation>NVIDIA DLSS</translation>
     </message>
@@ -12689,6 +12717,10 @@ This action cannot be undone.</source>
     <message>
       <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
       <translation>在 Direct3D 12 中启用 NVIDIA DLSS 或 AMD FSR AI 超分辨率缩放。</translation>
+    </message>
+    <message>
+      <source>Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K).</source>
+      <translation>选择 AI 超分辨率的目标输出分辨率（支持将原始 PS2 画面直接超分至 2160p 4K）。</translation>
     </message>
     <message>
       <source>Selects the render resolution preset for DLSS / FSR Super Resolution.</source>
@@ -15552,6 +15584,34 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
       <source>AMD FSR</source>
       <translation>AMD FSR</translation>
+    </message>
+    <message>
+      <source>Target Resolution:</source>
+      <translation>目标分辨率:</translation>
+    </message>
+    <message>
+      <source>Window / Display (Auto)</source>
+      <translation>窗口 / 显示分辨率 (自动)</translation>
+    </message>
+    <message>
+      <source>1080p (Full HD)</source>
+      <translation>1080p (全高清)</translation>
+    </message>
+    <message>
+      <source>1440p (2K QHD)</source>
+      <translation>1440p (2K 超清)</translation>
+    </message>
+    <message>
+      <source>2160p (4K UHD)</source>
+      <translation>2160p (4K 超高清)</translation>
+    </message>
+    <message>
+      <source>2x Source</source>
+      <translation>2x 原画面尺寸</translation>
+    </message>
+    <message>
+      <source>3x Source</source>
+      <translation>3x 原画面尺寸</translation>
     </message>
     <message>
       <source>Quality:</source>

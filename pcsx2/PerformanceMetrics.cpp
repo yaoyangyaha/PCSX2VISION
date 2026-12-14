@@ -78,6 +78,8 @@ namespace PerformanceMetrics
 	static double s_average_gpu_ps_invocations = 0.0;
 	static u64 s_accumulated_gpu_vs_invocations = 0;
 	static u64 s_accumulated_gpu_ps_invocations = 0;
+	static u32 s_vision_generated_frames_since_last_update = 0;
+	static float s_vision_output_fps = 0.0f;
 
 	static SavedMetrics s_saved_metrics;
 	static SavedMetrics s_saved_metrics_std;
@@ -90,6 +92,8 @@ namespace PerformanceMetrics
 		s_fps = 0.0f;
 		s_avg_vps.ClearStats();
 		s_internal_fps = 0.0f;
+		s_vision_output_fps = 0.0f;
+		s_vision_generated_frames_since_last_update = 0;
 		s_minimum_frame_time = 0.0f;
 		s_average_frame_time = 0.0f;
 		s_maximum_frame_time = 0.0f;
@@ -133,6 +137,7 @@ namespace PerformanceMetrics
 
 		s_accumulated_gpu_time = 0.0f;
 		s_presents_since_last_update = 0;
+		s_vision_generated_frames_since_last_update = 0;
 
 		s_last_update_time.Reset();
 		s_last_frame_time.Reset();
@@ -188,6 +193,10 @@ namespace PerformanceMetrics
 		s_maximum_frame_time = std::exchange(s_maximum_frame_time_accumulator, 0.0f);
 		s_fps = static_cast<float>(s_frames_since_last_update) / time;
 		s_avg_vps.UpdateAvgFPS(s_fps);
+		s_vision_output_fps = (s_vision_generated_frames_since_last_update > 0)
+			? (static_cast<float>(s_unskipped_frames_since_last_update + s_vision_generated_frames_since_last_update) / time)
+			: 0.0f;
+		s_vision_generated_frames_since_last_update = 0;
 		s_average_gpu_time = s_accumulated_gpu_time / static_cast<float>(s_unskipped_frames_since_last_update);
 		s_average_gpu_vs_invocations = static_cast<double>(s_accumulated_gpu_vs_invocations) / static_cast<double>(s_unskipped_frames_since_last_update);
 		s_average_gpu_ps_invocations = static_cast<double>(s_accumulated_gpu_ps_invocations) / static_cast<double>(s_unskipped_frames_since_last_update);
@@ -297,6 +306,11 @@ namespace PerformanceMetrics
 		s_presents_since_last_update++;
 	}
 
+	void OnVisionFrameGenerated(u32 generated_frames)
+	{
+		s_vision_generated_frames_since_last_update += generated_frames;
+	}
+
 	void SetCPUThread(Threading::ThreadHandle thread)
 	{
 		s_last_cpu_time = thread ? thread.GetCPUTime() : 0;
@@ -343,6 +357,16 @@ namespace PerformanceMetrics
 	float GetInternalFPS()
 	{
 		return s_internal_fps;
+	}
+
+	float GetVisionOutputFPS()
+	{
+		return s_vision_output_fps;
+	}
+
+	bool IsVisionFrameGenerationActive()
+	{
+		return s_vision_output_fps > 0.0f;
 	}
 
 	float GetSpeed()

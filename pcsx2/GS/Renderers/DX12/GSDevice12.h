@@ -392,6 +392,7 @@ private:
 	bool m_typed_casting_supported = false;
 	bool m_enhanced_barriers = false;
 	bool m_device_lost = false;
+	bool m_presenting_vision_generated_frame = false;
 
 	// Drivers are allowed to move barriers to the start of a renderpass.
 	// Only Adreno drivers are known to do this.
@@ -620,6 +621,7 @@ public:
 
 	bool VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect) override;
 	u32 VisionGenerateFrames(GSTexture* tex, const GSVector4& src_uv, const GSVector4& draw_rect, std::array<GSTexture*, 3>& out_frames) override;
+	void SetVisionGeneratedPresent(bool generated) override { m_presenting_vision_generated_frame = generated; }
 
 	/// Binds all dirty state to the command buffer.
 	bool ApplyUtilityState(bool already_execed = false);

@@ -1739,6 +1739,7 @@ public:
 	void CAS(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect, bool sharpen_only);
 	virtual bool VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect);
 	virtual u32 VisionGenerateFrames(GSTexture* tex, const GSVector4& src_uv, const GSVector4& draw_rect, std::array<GSTexture*, 3>& out_frames);
+	virtual void SetVisionGeneratedPresent(bool generated) {}
 	bool GaussianBlur(GSTexture*& tex, GSVector4& src_uv, const GSVector4& draw_rect, float scale, bool refresh);
 
 	bool ResizeRenderTarget(GSTexture** t, int w, int h, bool preserve_contents, bool recycle);

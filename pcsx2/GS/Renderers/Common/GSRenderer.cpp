@@ -16,10 +16,13 @@
 #include "VMManager.h"
 
 #include "common/FileSystem.h"
+#include "common/HostSys.h"
 #include "common/Image.h"
 #include "common/Path.h"
 #include "common/StringUtil.h"
+#include "common/Threading.h"
 #include "common/Timer.h"
+#include "MTGS.h"
 
 #include "fmt/format.h"
 #include "IconsFontAwesome.h"
@@ -66,6 +69,9 @@ void GSRenderer::Reset(bool hardware_reset)
 	// Clear the current display texture.
 	if (hardware_reset)
 		g_gs_device->ClearCurrent();
+
+	m_vision_last_vsync_time = 0;
+	m_vision_avg_vsync_ms = 16.6667;
 
 	GSState::Reset(hardware_reset);
 }
@@ -659,6 +665,7 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 		GSVector4i src_rect;
 		GSVector4 src_uv, draw_rect;
 		GSTexture* current = g_gs_device->GetCurrent();
+		bool vision_sr_applied = false;
 		if (current && !blank_frame)
 		{
 			src_rect = CalculateDrawSrcRect(current, m_real_size);
@@ -675,7 +682,7 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 				static bool vision_sr_log_once = false;
 				if (g_gs_device->Features().vision_upscaling)
 				{
-					g_gs_device->VisionSuperResolution(current, src_rect, src_uv, draw_rect);
+					vision_sr_applied = g_gs_device->VisionSuperResolution(current, src_rect, src_uv, draw_rect);
 				}
 				else if (!vision_sr_log_once)
 				{
@@ -685,7 +692,7 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 					vision_sr_log_once = true;
 				}
 			}
-			if (!m_background_blurred && GSConfig.CASMode != GSCASMode::Disabled)
+			if (!m_background_blurred && !vision_sr_applied && GSConfig.CASMode != GSCASMode::Disabled)
 			{
 				static bool cas_log_once = false;
 				if (g_gs_device->Features().cas_sharpening)
@@ -725,26 +732,79 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 		}
 
 		const u64 current_time = Common::Timer::GetCurrentValue();
+		if (m_vision_last_vsync_time != 0 && current_time > m_vision_last_vsync_time)
+		{
+			const double dt_ms = Common::Timer::ConvertValueToSeconds(current_time - m_vision_last_vsync_time) * 1000.0;
+			if (dt_ms >= 6.0 && dt_ms <= 60.0)
+				m_vision_avg_vsync_ms = (m_vision_avg_vsync_ms * 0.85) + (dt_ms * 0.15);
+		}
+		m_vision_last_vsync_time = current_time;
+
 		const float shader_time = static_cast<float>(Common::Timer::ConvertValueToSeconds(current_time - m_shader_time_start));
 		const Filter present_filter = BilnIf(m_background_blurred || GSConfig.LinearPresent != GSPostBilinearMode::Off);
 		const GSVector4 full_uv(0.0f, 0.0f, 1.0f, 1.0f);
 
+		PresentShader present_shader = s_tv_shader_indices[GSConfig.TVShader];
+		if (GSConfig.TVShader == 0 && vision_sr_applied && current && !blank_frame && !m_background_blurred)
+		{
+			const float draw_w = std::max(1.0f, draw_rect.z - draw_rect.x);
+			const float draw_h = std::max(1.0f, draw_rect.w - draw_rect.y);
+			const float downscale_ratio = std::max(
+				static_cast<float>(src_rect.width()) / draw_w,
+				static_cast<float>(src_rect.height()) / draw_h);
+			if (downscale_ratio >= 2.2f)
+				present_shader = PresentShader::SUPERSAMPLE_AUTO;
+			else if (downscale_ratio > 1.15f)
+				present_shader = PresentShader::SUPERSAMPLE_4xRGSS;
+		}
+
+		u32 presented_gen_count = 0;
+		const double total_frames = static_cast<double>(vision_gen_count + 1u);
+		const double sub_interval_ms = m_vision_avg_vsync_ms / total_frames;
+
 		for (u32 gen_idx = 0; gen_idx < vision_gen_count; ++gen_idx)
 		{
-			if (vision_gen_frames[gen_idx] && BeginPresentFrame(false))
+			if (!vision_gen_frames[gen_idx])
+				continue;
+
+			const u64 sub_start = Common::Timer::GetCurrentValue();
+			g_gs_device->SetVisionGeneratedPresent(true);
+			if (BeginPresentFrame(false))
 			{
 				g_gs_device->PresentRect(vision_gen_frames[gen_idx], full_uv, nullptr, draw_rect,
-					s_tv_shader_indices[GSConfig.TVShader], shader_time, present_filter);
+					present_shader, shader_time, present_filter);
 				EndPresentFrame();
+				++presented_gen_count;
+			}
+			g_gs_device->SetVisionGeneratedPresent(false);
+
+			// Space generated frames evenly across the frame interval without delaying emulation speed or queueing lag.
+			if (VMManager::GetTargetSpeed() > 0.0f && MTGS::GetCurrentVsyncQueueSize() <= 1)
+			{
+				const double max_budget_ms = std::max(0.0, (m_vision_avg_vsync_ms - 2.5) / total_frames);
+				const double target_wait_ms = std::min(sub_interval_ms, max_budget_ms);
+				const u64 target_ticks = sub_start + Common::Timer::ConvertMillisecondsToValue(target_wait_ms);
+				const u64 sleep_margin_ticks = Common::Timer::ConvertMillisecondsToValue(2.0);
+				while (MTGS::GetCurrentVsyncQueueSize() <= 1)
+				{
+					const u64 now = Common::Timer::GetCurrentValue();
+					if (now >= target_ticks)
+						break;
+					if ((target_ticks - now) > sleep_margin_ticks)
+						Threading::Sleep(1);
+					else
+						ShortSpin();
+				}
 			}
 		}
 
+		g_gs_device->SetVisionGeneratedPresent(false);
 		if (BeginPresentFrame(false))
 		{
 			if (current && !blank_frame)
 			{
 				g_gs_device->PresentRect(current, src_uv, nullptr, draw_rect,
-					s_tv_shader_indices[GSConfig.TVShader], shader_time, present_filter);
+					present_shader, shader_time, present_filter);
 			}
 
 			EndPresentFrame();
@@ -754,6 +814,7 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 			PerformanceMetrics::OnGPUPresent(gpu_time, gpu_stats.vs_invocations, gpu_stats.ps_invocations);
 		}
 
+		PerformanceMetrics::OnVisionFrameGenerated(presented_gen_count);
 		PerformanceMetrics::Update(registers_written, fb_sprite_frame, false);
 	}
 

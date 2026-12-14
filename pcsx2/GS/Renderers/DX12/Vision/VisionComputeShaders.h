@@ -39,12 +39,22 @@ namespace Vision
 			uint32_t dst_w,
 			uint32_t dst_h);
 
-		// Convert R16G16B16A16_FLOAT linear output back to R8G8B8A8_UNORM sRGB.
+		// Convert R16G16B16A16_FLOAT linear output back to R8G8B8A8_UNORM sRGB (with optional RCAS sharpening).
 		void DispatchLinearToSrgb(ID3D12GraphicsCommandList* cmd_list,
 			ID3D12Resource* src_linear,
 			ID3D12Resource* dst_srgb,
 			uint32_t width,
-			uint32_t height);
+			uint32_t height,
+			float sharpness = 0.0f);
+
+		// Resample and rescale R16G16_FLOAT pixel motion vectors from src_w x src_h to dst_w x dst_h.
+		void DispatchScaleMotion(ID3D12GraphicsCommandList* cmd_list,
+			ID3D12Resource* src_flow,
+			ID3D12Resource* dst_flow,
+			uint32_t src_w,
+			uint32_t src_h,
+			uint32_t dst_w,
+			uint32_t dst_h);
 
 		// Fill R32_FLOAT constant depth texture (e.g. 0.9f) or R16G16_FLOAT zero motion texture.
 		void DispatchFillConstant(ID3D12GraphicsCommandList* cmd_list,
@@ -134,6 +144,7 @@ namespace Vision
 
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_srgb_to_linear;
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_linear_to_srgb;
+		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_scale_motion;
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_fill_const;
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_fill_const_r32;
 		Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso_fill_const_rg16;

@@ -1477,8 +1477,13 @@ void GSDevice12::EndPresent()
 		return;
 	}
 
-	const UINT sync_interval = static_cast<UINT>(m_vsync_mode == GSVSyncMode::FIFO);
-	const UINT flags = (m_vsync_mode == GSVSyncMode::Disabled && m_using_allow_tearing) ? DXGI_PRESENT_ALLOW_TEARING : 0;
+	UINT sync_interval = static_cast<UINT>(m_vsync_mode == GSVSyncMode::FIFO);
+	if (m_presenting_vision_generated_frame && m_vsync_mode == GSVSyncMode::FIFO &&
+		m_window_info.surface_refresh_rate > 0.0f && m_window_info.surface_refresh_rate < 90.0f)
+	{
+		sync_interval = 0u;
+	}
+	const UINT flags = (sync_interval == 0u && m_using_allow_tearing) ? DXGI_PRESENT_ALLOW_TEARING : 0u;
 	m_swap_chain->Present(sync_interval, flags);
 
 	InvalidateCachedState();
@@ -3638,10 +3643,79 @@ bool GSDevice12::VisionSuperResolution(GSTexture*& tex, GSVector4i& src_rect, GS
 	if (!tex)
 		return false;
 
-	const u32 raw_dst_w = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_rect.z - draw_rect.x))));
-	const u32 raw_dst_h = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_rect.w - draw_rect.y))));
-	const u32 dst_w = std::max<u32>(32u, raw_dst_w & ~1u);
-	const u32 dst_h = std::max<u32>(32u, raw_dst_h & ~1u);
+	const float draw_w = std::max(32.0f, draw_rect.z - draw_rect.x);
+	const float draw_h = std::max(32.0f, draw_rect.w - draw_rect.y);
+	const float aspect = std::clamp(draw_w / draw_h, 0.5f, 4.0f);
+
+	struct TargetExtent
+	{
+		u32 w;
+		u32 h;
+	};
+	auto fit_target_height = [aspect](u32 target_h, u32 max_w, u32 max_h) -> TargetExtent {
+		const float clamped_h = static_cast<float>(std::min(target_h, max_h));
+		float w = std::round(clamped_h * aspect);
+		float h = clamped_h;
+		if (w > static_cast<float>(max_w))
+		{
+			const float s = static_cast<float>(max_w) / w;
+			w = static_cast<float>(max_w);
+			h = std::round(h * s);
+		}
+		const u32 out_w = std::clamp<u32>(static_cast<u32>(w) & ~1u, 32u, max_w & ~1u);
+		const u32 out_h = std::clamp<u32>(static_cast<u32>(h) & ~1u, 32u, max_h & ~1u);
+		return {out_w, out_h};
+	};
+
+	u32 dst_w = 0;
+	u32 dst_h = 0;
+	switch (GSConfig.VisionSRTargetRes)
+	{
+		case GSVisionSRTargetRes::P1080:
+		{
+			const TargetExtent ext = fit_target_height(1080u, 1920u, 1080u);
+			dst_w = ext.w;
+			dst_h = ext.h;
+			break;
+		}
+		case GSVisionSRTargetRes::P1440:
+		{
+			const TargetExtent ext = fit_target_height(1440u, 2560u, 1440u);
+			dst_w = ext.w;
+			dst_h = ext.h;
+			break;
+		}
+		case GSVisionSRTargetRes::P2160:
+		{
+			const TargetExtent ext = fit_target_height(2160u, 3840u, 2160u);
+			dst_w = ext.w;
+			dst_h = ext.h;
+			break;
+		}
+		case GSVisionSRTargetRes::Scale2x:
+		{
+			const TargetExtent ext = fit_target_height(static_cast<u32>(std::max(1, src_rect.height())) * 2u, 3840u, 2160u);
+			dst_w = ext.w;
+			dst_h = ext.h;
+			break;
+		}
+		case GSVisionSRTargetRes::Scale3x:
+		{
+			const TargetExtent ext = fit_target_height(static_cast<u32>(std::max(1, src_rect.height())) * 3u, 3840u, 2160u);
+			dst_w = ext.w;
+			dst_h = ext.h;
+			break;
+		}
+		case GSVisionSRTargetRes::Window:
+		default:
+		{
+			const u32 raw_dst_w = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_w))));
+			const u32 raw_dst_h = static_cast<u32>(std::max(32, static_cast<int>(std::ceil(draw_h))));
+			dst_w = std::max<u32>(32u, raw_dst_w & ~1u);
+			dst_h = std::max<u32>(32u, raw_dst_h & ~1u);
+			break;
+		}
+	}
 
 	EndRenderPass();
 

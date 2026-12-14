@@ -419,6 +419,16 @@ enum class GSVisionSRMode : u8
 	FSR = 2,
 };
 
+enum class GSVisionSRTargetRes : u8
+{
+	Window = 0,
+	P1080 = 1,
+	P1440 = 2,
+	P2160 = 3,
+	Scale2x = 4,
+	Scale3x = 5,
+};
+
 enum class GSVisionSRQuality : u8
 {
 	NativeAA = 0,
@@ -768,6 +778,7 @@ struct Pcsx2Config
 		static constexpr GSCASMode DEFAULT_CAS_MODE = GSCASMode::Disabled;
 
 		static constexpr GSVisionSRMode DEFAULT_VISION_SR_MODE = GSVisionSRMode::Disabled;
+		static constexpr GSVisionSRTargetRes DEFAULT_VISION_SR_TARGET_RES = GSVisionSRTargetRes::Window;
 		static constexpr GSVisionSRQuality DEFAULT_VISION_SR_QUALITY = GSVisionSRQuality::Quality;
 		static constexpr u8 DEFAULT_VISION_SR_SHARPNESS = 50;
 		static constexpr GSVisionDLSSModel DEFAULT_VISION_DLSS_MODEL = GSVisionDLSSModel::PresetK;
@@ -930,6 +941,7 @@ struct Pcsx2Config
 		GSHardwareDownloadMode HWDownloadMode = GSHardwareDownloadMode::Enabled;
 		GSCASMode CASMode = DEFAULT_CAS_MODE;
 		GSVisionSRMode VisionSRMode = DEFAULT_VISION_SR_MODE;
+		GSVisionSRTargetRes VisionSRTargetRes = DEFAULT_VISION_SR_TARGET_RES;
 		GSVisionSRQuality VisionSRQuality = DEFAULT_VISION_SR_QUALITY;
 		GSVisionDLSSModel VisionDLSSModel = DEFAULT_VISION_DLSS_MODEL;
 		GSVisionFSRVersion VisionFSRVersion = DEFAULT_VISION_FSR_VERSION;

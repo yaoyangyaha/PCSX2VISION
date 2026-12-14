@@ -50,7 +50,43 @@ public:
 private:
 	bool EnsureComputeInitialized(GSDevice12& dev);
 	bool EnsureNgxInitialized(GSDevice12& dev);
-	bool EnsureSrConfigured(GSDevice12& dev, u32 render_w, u32 render_h, u32 upscale_w, u32 upscale_h);
+	bool EnsureSrConfigured(GSDevice12& dev,
+		u32 render_w,
+		u32 render_h,
+		u32 mid_w,
+		u32 mid_h,
+		u32 upscale_w,
+		u32 upscale_h,
+		Vision::SRQuality effective_quality);
+	bool CreateSrPass(GSDevice12& dev,
+		ID3D12GraphicsCommandList* cmd_list,
+		Vision::SRMode mode,
+		Vision::SRQuality quality,
+		Vision::DLSSModel dlss_model,
+		Vision::FSRVersion fsr_ver,
+		u32 in_w,
+		u32 in_h,
+		u32 out_w,
+		u32 out_h,
+		Vision::VisionDlssSr& dlss_sr,
+		Vision::VisionFsrSr& fsr_sr,
+		NVSDK_NGX_Parameter*& ngx_params);
+	bool EvaluateSrPass(ID3D12GraphicsCommandList* cmd_list,
+		Vision::SRMode mode,
+		Vision::VisionDlssSr& dlss_sr,
+		Vision::VisionFsrSr& fsr_sr,
+		NVSDK_NGX_Parameter* ngx_params,
+		ID3D12Resource* color,
+		ID3D12Resource* motion,
+		ID3D12Resource* depth,
+		ID3D12Resource* output,
+		u32 in_w,
+		u32 in_h,
+		u32 out_w,
+		u32 out_h,
+		bool reset,
+		float elapsed_ms,
+		float sharpness);
 	bool EnsureFgConfigured(GSDevice12& dev, u32 work_w, u32 work_h);
 
 	void ReleaseSrResources(GSDevice12* dev);
@@ -80,9 +116,12 @@ private:
 
 	// Super Resolution state
 	Vision::VisionDlssSr m_dlss_sr;
+	Vision::VisionDlssSr m_dlss_sr_pass2;
 	Vision::VisionFsrSr m_fsr_sr;
+	Vision::VisionFsrSr m_fsr_sr_pass2;
 	Vision::VisionOpticalFlow m_sr_flow;
 	NVSDK_NGX_Parameter* m_sr_ngx_params = nullptr;
+	NVSDK_NGX_Parameter* m_sr_ngx_params_pass2 = nullptr;
 
 	Vision::SRMode m_active_sr_mode = Vision::SRMode::Disabled;
 	Vision::SRQuality m_active_sr_quality = Vision::SRQuality::Quality;
@@ -94,6 +133,8 @@ private:
 	DXGI_FORMAT m_sr_src_copy_fmt = DXGI_FORMAT_UNKNOWN;
 	u32 m_sr_render_w = 0;
 	u32 m_sr_render_h = 0;
+	u32 m_sr_mid_w = 0;
+	u32 m_sr_mid_h = 0;
 	u32 m_sr_upscale_w = 0;
 	u32 m_sr_upscale_h = 0;
 	bool m_sr_ready = false;
@@ -105,6 +146,12 @@ private:
 	D3D12_RESOURCE_STATES m_sr_color_linear_state = D3D12_RESOURCE_STATE_COMMON;
 	wil::com_ptr_nothrow<ID3D12Resource> m_sr_depth;
 	D3D12_RESOURCE_STATES m_sr_depth_state = D3D12_RESOURCE_STATE_COMMON;
+	wil::com_ptr_nothrow<ID3D12Resource> m_sr_mid_linear;
+	D3D12_RESOURCE_STATES m_sr_mid_linear_state = D3D12_RESOURCE_STATE_COMMON;
+	wil::com_ptr_nothrow<ID3D12Resource> m_sr_mid_depth;
+	D3D12_RESOURCE_STATES m_sr_mid_depth_state = D3D12_RESOURCE_STATE_COMMON;
+	wil::com_ptr_nothrow<ID3D12Resource> m_sr_mid_motion;
+	D3D12_RESOURCE_STATES m_sr_mid_motion_state = D3D12_RESOURCE_STATE_COMMON;
 	wil::com_ptr_nothrow<ID3D12Resource> m_sr_output_linear;
 	D3D12_RESOURCE_STATES m_sr_output_linear_state = D3D12_RESOURCE_STATE_COMMON;
 	wil::com_ptr_nothrow<ID3D12Resource> m_sr_output_srgb;

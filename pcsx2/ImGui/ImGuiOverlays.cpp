@@ -317,6 +317,8 @@ __ri void ImGuiManager::DrawPerformanceOverlay(float& position_y, float scale, f
 			const float speed = PerformanceMetrics::GetSpeed();
 
 			s_speed_line.clear();
+			const bool vision_fg_active = PerformanceMetrics::IsVisionFrameGenerationActive();
+			const float vision_out_fps = PerformanceMetrics::GetVisionOutputFPS();
 			if (GSConfig.OsdShowFPS)
 			{
 				switch (PerformanceMetrics::GetInternalFPSMethod())
@@ -334,10 +336,23 @@ __ri void ImGuiManager::DrawPerformanceOverlay(float& position_y, float scale, f
 						s_speed_line.append("FPS: N/A");
 						break;
 				}
+				if (vision_fg_active)
+					s_speed_line.append_format(" -> {:.2f} [FG]", vision_out_fps);
 			}
 
 			if (GSConfig.OsdShowVPS)
-				s_speed_line.append_format("{}VPS: {:.2f} (Avg. {:.2f})", s_speed_line.empty() ? "" : " | ", PerformanceMetrics::GetFPS(), PerformanceMetrics::GetAvgVPS());
+			{
+				if (vision_fg_active)
+				{
+					s_speed_line.append_format("{}VPS: {:.2f} (FG: {:.2f})", s_speed_line.empty() ? "" : " | ",
+						PerformanceMetrics::GetFPS(), vision_out_fps);
+				}
+				else
+				{
+					s_speed_line.append_format("{}VPS: {:.2f} (Avg. {:.2f})", s_speed_line.empty() ? "" : " | ",
+						PerformanceMetrics::GetFPS(), PerformanceMetrics::GetAvgVPS());
+				}
+			}
 
 			if (GSConfig.OsdShowSpeed)
 			{

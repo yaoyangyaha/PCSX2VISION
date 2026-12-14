@@ -7,14 +7,16 @@
 ## 一、 功能概览 / Features
 
 - **Super Resolution (超分辨率 / AI 抗锯齿)**：
-  - **NVIDIA DLSS**：支持 Preset K (DLSS 4)、Preset M (DLSS 4.5)、Preset L (DLSS 4.5 Ultra Performance)，支持 `Native AA`（原生抗锯齿）、`Quality`、`Balanced`、`Performance`、`Ultra Performance` 与自定义锐化 (`SR Sharpness`)。
-  - **AMD FSR**：基于 FidelityFX API 2.x（兼容 `FSR 3.1` 与 `FSR 4.x`），支持自适应版本检索排序、RCAS 锐化及与 DLSS 一致的质量档位。
+  - 支持 **Target Resolution (目标分辨率)**：`Window / Display (Auto)`、`1080p`、`1440p`、`2160p (4K UHD)`、`2x Source`、`3x Source`。低分辨率或原生 `1x` 画面直接超分至 4K 时自动启用 **2-Pass 级联 AI 超分**；高内部分辨率高于目标分辨率时自动启用线性光 **Lanczos-2 + DLAA / Native AA**，且窗口缩小展示时自动采用 **`4xRGSS` / `NxAGSS`** 超采样呈现。
+  - **NVIDIA DLSS**：支持 Preset K (DLSS 4)、Preset M (DLSS 4.5)、Preset L (DLSS 4.5 Ultra Performance)，支持 `Native AA`（原生抗锯齿）、`Quality`、`Balanced`、`Performance`、`Ultra Performance` 与融合在转换 Pass 中的抗振铃 **RCAS 锐化** (`SR Sharpness`)。
+  - **AMD FSR**：基于 FidelityFX API 2.x（兼容 `FSR 3.1` 与 `FSR 4.x`），支持自适应版本检索排序、原生 RCAS 锐化及与 DLSS 一致的质量档位。
 - **Frame Generation (帧生成)**：
   - **NVIDIA DLSS Frame Generation**：支持 `2x` 以及 RTX 50 系列多帧生成（`3x` / `4x` MFG），需要开启 Windows 硬件加速 GPU 计划 (HAGS)。
-  - **AMD FSR Frame Generation**：支持 `2x` 帧生成（通过 `FFX_FRAMEGENERATION_FLAG_NO_SWAPCHAIN_CONTEXT_NOTIFY` 无交换链侵入式离屏生成并由 PCSX2VISION 队列呈现）。
+  - **AMD FSR Frame Generation**：支持 `2x` 帧生成（通过 `FFX_FRAMEGENERATION_FLAG_NO_SWAPCHAIN_CONTEXT_NOTIFY` 无交换链侵入式离屏生成并由 PCSX2VISION 队列按子帧时间均匀调度呈现，仿真速度保持 `100%` 并实时展示 `[FG]` 翻倍帧率）。
 - **Motion Estimation (运动矢量估计)**：
   - **Auto (自动)**：在 NVIDIA 显卡上优先使用硬件 **NVIDIA Optical Flow SDK 5.0** (`nvofapi64.dll`)，其余 GPU 或回退模式自动使用基于 D3D12 Compute Shader 的双尺度金字塔 GPU 计算光流 (`VisionComputeShaders`)。
   - 支持在设置中手动切换 `NVIDIA Optical Flow`、`GPU Compute Optical Flow` 或 `Disabled`。
+- **已验证硬件 / Tested Hardware**：已在 **NVIDIA GeForce RTX 3060 Ti** 与 **NVIDIA GeForce RTX 4070 Ti SUPER** 上完成测试验证。
 
 ---
 
@@ -84,6 +86,7 @@ PCSX2VISION 已内置二进制兼容的 `VisionNgxApi.h`、`VisionFfxApi.h` 与 
 
 配置文件（`PCSX2.ini` 及游戏独立配置）的 `[EmuCore/GS]` 节下保存以下选项：
 - `VisionSRMode`: `0` = Disabled, `1` = NVIDIA DLSS, `2` = AMD FSR
+- `VisionSRTargetRes`: `0` = Window/Auto, `1` = 1080p, `2` = 1440p, `3` = 2160p (4K UHD), `4` = 2x Source, `5` = 3x Source
 - `VisionSRQuality`: `0` = Native AA, `1` = Quality, `2` = Balanced, `3` = Performance, `4` = Ultra Performance
 - `VisionSRSharpness`: `0`–`100`（默认 `50`）
 - `VisionDLSSModel`: `0` = Preset K (DLSS 4), `1` = Preset M (DLSS 4.5), `2` = Preset L (DLSS 4.5 Ultra Perf)

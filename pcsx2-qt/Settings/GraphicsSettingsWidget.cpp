@@ -225,6 +225,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* settings_dialog, 
 
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrMode, "EmuCore/GS", "VisionSRMode",
 		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_MODE));
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrTargetRes, "EmuCore/GS", "VisionSRTargetRes",
+		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_TARGET_RES));
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrQuality, "EmuCore/GS", "VisionSRQuality",
 		static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_QUALITY));
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_post.visionSrSharpness, m_post.resetVisionSrSharpness, "EmuCore/GS",
@@ -761,6 +763,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* settings_dialog, 
 
 		dialog()->registerWidgetHelp(m_post.visionSrMode, tr("Super Resolution"), tr("Disabled (Default)"),
 			tr("Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12."));
+		dialog()->registerWidgetHelp(m_post.visionSrTargetRes, tr("Target Resolution"), tr("Window / Display (Auto)"),
+			tr("Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K)."));
 		dialog()->registerWidgetHelp(m_post.visionSrQuality, tr("Quality"), tr("Quality (Default)"),
 			tr("Selects the render resolution preset for DLSS / FSR Super Resolution."));
 		dialog()->registerWidgetHelp(m_post.visionSrSharpness, tr("SR Sharpness"), tr("50%"),
@@ -984,6 +988,7 @@ void GraphicsSettingsWidget::onVisionSettingsChanged()
 	const bool fg_enabled = (fg_mode != static_cast<int>(GSVisionFGMode::Disabled));
 	const bool is_dlss_fg = (fg_mode == static_cast<int>(GSVisionFGMode::DLSS));
 
+	m_post.visionSrTargetRes->setEnabled(sr_enabled);
 	m_post.visionSrQuality->setEnabled(sr_enabled);
 	m_post.visionSrSharpness->setEnabled(sr_enabled);
 	m_post.resetVisionSrSharpness->setEnabled(sr_enabled);

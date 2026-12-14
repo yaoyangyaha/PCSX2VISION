@@ -215,6 +215,7 @@ private:
 	float m_last_gpu_usage = 0.0f;
 	float m_last_game_fps = 0.0f;
 	float m_last_video_fps = 0.0f;
+	float m_last_vision_output_fps = 0.0f;
 	int m_last_internal_width = 0;
 	int m_last_internal_height = 0;
 	float m_last_upscale = 0.0f;

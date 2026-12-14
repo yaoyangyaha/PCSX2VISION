@@ -15,6 +15,8 @@ private:
 	void EndPresentFrame();
 
 	u64 m_shader_time_start = 0;
+	u64 m_vision_last_vsync_time = 0;
+	double m_vision_avg_vsync_ms = 16.6667;
 	bool m_background_blurred = false;
 
 	std::string m_snapshot;

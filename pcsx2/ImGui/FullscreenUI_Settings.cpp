@@ -3606,6 +3606,14 @@ void FullscreenUI::DrawGraphicsPostProcessingSettings(SettingsInterface* bsi)
 			FSUI_NSTR("NVIDIA DLSS"),
 			FSUI_NSTR("AMD FSR"),
 		};
+		static constexpr const char* s_vision_sr_target_res[] = {
+			FSUI_NSTR("Window / Display (Auto)"),
+			FSUI_NSTR("1080p (Full HD)"),
+			FSUI_NSTR("1440p (2K QHD)"),
+			FSUI_NSTR("2160p (4K UHD)"),
+			FSUI_NSTR("2x Source"),
+			FSUI_NSTR("3x Source"),
+		};
 		static constexpr const char* s_vision_sr_qualities[] = {
 			FSUI_NSTR("Native AA"),
 			FSUI_NSTR("Quality (Default)"),
@@ -3647,6 +3655,10 @@ void FullscreenUI::DrawGraphicsPostProcessingSettings(SettingsInterface* bsi)
 			FSUI_CSTR("Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12."), "EmuCore/GS", "VisionSRMode",
 			static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_MODE), s_vision_sr_modes, std::size(s_vision_sr_modes),
 			true);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_EXPAND, "Target Resolution"),
+			FSUI_CSTR("Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K)."), "EmuCore/GS",
+			"VisionSRTargetRes", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_TARGET_RES),
+			s_vision_sr_target_res, std::size(s_vision_sr_target_res), sr_active);
 		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_SLIDERS, "Quality"),
 			FSUI_CSTR("Selects the render resolution preset for DLSS / FSR Super Resolution."), "EmuCore/GS",
 			"VisionSRQuality", static_cast<int>(Pcsx2Config::GSOptions::DEFAULT_VISION_SR_QUALITY),

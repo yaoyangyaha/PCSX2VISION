@@ -13826,6 +13826,34 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Target Resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Window / Display (Auto)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1080p (Full HD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1440p (2K QHD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2160p (4K UHD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2x Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>3x Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>NVIDIA DLSS</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16863,6 +16891,34 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Target Resolution:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Window / Display (Auto)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1080p (Full HD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>1440p (2K QHD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2160p (4K UHD)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2x Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>3x Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Quality:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -18679,6 +18735,10 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
     </message>
     <message>
         <source>Enables NVIDIA DLSS or AMD FSR AI upscaling in Direct3D 12.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Selects the AI Super Resolution output resolution (supports upscaling original PS2 images up to 2160p 4K).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

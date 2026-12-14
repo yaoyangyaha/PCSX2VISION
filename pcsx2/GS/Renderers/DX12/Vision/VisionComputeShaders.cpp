@@ -4,6 +4,7 @@
 #include "VisionComputeShaders.h"
 
 #include <d3dcompiler.h>
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 
@@ -43,6 +44,17 @@ float ComputeLuma(float3 rgb)
     return dot(rgb, float3(0.2126, 0.7152, 0.0722));
 }
 
+float Lanczos2(float x)
+{
+    x = abs(x);
+    if (x >= 2.0)
+        return 0.0;
+    if (x < 1e-4)
+        return 1.0;
+    float px = 3.14159265 * x;
+    return (sin(px) / px) * (sin(0.5 * px) / (0.5 * px));
+}
+
 Texture2D<float4> tTex0 : register(t0);
 Texture2D<float4> tTex1 : register(t1);
 Texture2D<float4> tTex2 : register(t2);
@@ -62,21 +74,61 @@ RWTexture2D<float2> uOutRG16 : register(u0);
 [numthreads(16, 16, 1)]
 void CSMainSrgbToLinear(uint3 tid : SV_DispatchThreadID)
 {
+    uint srcCropW = uParams0.x;
+    uint srcCropH = uParams0.y;
     uint dstW = uParams0.z;
     uint dstH = uParams0.w;
     if (tid.x >= dstW || tid.y >= dstH)
         return;
 
-    float2 uv = (float2(tid.xy) + 0.5) / float2(dstW, dstH);
-    float2 srcUv = lerp(fParams0.xy, fParams0.zw, uv);
-    float4 srgb = tTex0.SampleLevel(sLinear, srcUv, 0);
-    srgb.rgb = saturate(srgb.rgb);
+    uint srcX = uParams1.z;
+    uint srcY = uParams1.w;
 
-    uOut0[tid.xy] = float4(SrgbToLinear(srgb.rgb), srgb.a);
-    if (uParams1.x != 0)
-        uOutLuma[tid.xy] = ComputeLuma(srgb.rgb);
-    if (uParams1.y != 0)
-        uOutBgra[tid.xy] = float4(srgb.rgb, 1.0);
+    float4 lin;
+    if (srcCropW == dstW && srcCropH == dstH)
+    {
+        float4 srgb = saturate(tTex0.Load(int3(srcX + tid.x, srcY + tid.y, 0)));
+        lin = float4(SrgbToLinear(srgb.rgb), srgb.a);
+    }
+    else
+    {
+        float2 filterScale = max(float2(srcCropW, srcCropH) / float2(dstW, dstH), float2(1.0, 1.0));
+        float2 invScale = 1.0 / filterScale;
+        float2 center = float2(srcX, srcY) + ((float2(tid.xy) + 0.5) / float2(dstW, dstH)) * float2(srcCropW, srcCropH) - 0.5;
+        int2 ic = int2(floor(center));
+        int2 rad = clamp(int2(ceil(2.0 * filterScale)), int2(2, 2), int2(6, 6));
+        int2 minP = int2(srcX, srcY);
+        int2 maxP = int2(srcX + srcCropW - 1u, srcY + srcCropH - 1u);
+
+        float4 sum = float4(0.0, 0.0, 0.0, 0.0);
+        float wsum = 0.0;
+        for (int dy = -rad.y; dy <= rad.y; ++dy)
+        {
+            float wy = Lanczos2((float(ic.y + dy) - center.y) * invScale.y);
+            for (int dx = -rad.x; dx <= rad.x; ++dx)
+            {
+                float wx = Lanczos2((float(ic.x + dx) - center.x) * invScale.x);
+                float w = wx * wy;
+                int2 sp = clamp(ic + int2(dx, dy), minP, maxP);
+                float4 s = saturate(tTex0.Load(int3(sp, 0)));
+                sum += float4(SrgbToLinear(s.rgb), s.a) * w;
+                wsum += w;
+            }
+        }
+        lin = sum / max(wsum, 1e-5);
+        lin.rgb = max(lin.rgb, 0.0);
+        lin.a = saturate(lin.a);
+    }
+
+    uOut0[tid.xy] = lin;
+    if (uParams1.x != 0 || uParams1.y != 0)
+    {
+        float3 srgbOut = LinearToSrgb(lin.rgb);
+        if (uParams1.x != 0)
+            uOutLuma[tid.xy] = ComputeLuma(srgbOut);
+        if (uParams1.y != 0)
+            uOutBgra[tid.xy] = float4(srgbOut, 1.0);
+    }
 }
 
 [numthreads(16, 16, 1)]
@@ -88,7 +140,39 @@ void CSMainLinearToSrgb(uint3 tid : SV_DispatchThreadID)
         return;
 
     float4 lin = tTex0[tid.xy];
-    uOut0[tid.xy] = float4(LinearToSrgb(lin.rgb), saturate(lin.a));
+    float3 c = LinearToSrgb(lin.rgb);
+    float sharpness = fParams0.x;
+    if (sharpness > 0.001)
+    {
+        int2 p = int2(tid.xy);
+        int2 maxP = int2(dstW - 1u, dstH - 1u);
+        float3 n = LinearToSrgb(tTex0[int2(p.x, max(p.y - 1, 0))].rgb);
+        float3 s = LinearToSrgb(tTex0[int2(p.x, min(p.y + 1, maxP.y))].rgb);
+        float3 w = LinearToSrgb(tTex0[int2(max(p.x - 1, 0), p.y)].rgb);
+        float3 e = LinearToSrgb(tTex0[int2(min(p.x + 1, maxP.x), p.y)].rgb);
+
+        float3 min4 = min(min(n, s), min(w, e));
+        float3 max4 = max(max(n, s), max(w, e));
+        float3 hitMin = min(min4, c) / (4.0 * max4 + 1e-5);
+        float3 hitMax = (1.0 - max(max4, c)) / (4.0 * min4 - 4.0 - 1e-5);
+        float3 lobe = max(-0.1875, min(max(hitMin, hitMax), 0.0)) * sharpness;
+        c = saturate((c + lobe * (n + s + w + e)) / (1.0 + 4.0 * lobe));
+    }
+
+    uOut0[tid.xy] = float4(c, saturate(lin.a));
+}
+
+[numthreads(16, 16, 1)]
+void CSMainScaleMotion(uint3 tid : SV_DispatchThreadID)
+{
+    uint dstW = uParams0.x;
+    uint dstH = uParams0.y;
+    if (tid.x >= dstW || tid.y >= dstH)
+        return;
+
+    float2 uv = (float2(tid.xy) + 0.5) / float2(dstW, dstH);
+    float2 mv = tTex0.SampleLevel(sLinear, uv, 0).xy;
+    uFlowOut[tid.xy] = mv * fParams0.xy;
 }
 
 [numthreads(16, 16, 1)]
@@ -448,6 +532,7 @@ void CSMainGpuOfRefine(uint3 tid : SV_DispatchThreadID)
 
 		if (!CompileComputePSO(kVisionShadersHlsl, "CSMainSrgbToLinear", m_pso_srgb_to_linear) ||
 			!CompileComputePSO(kVisionShadersHlsl, "CSMainLinearToSrgb", m_pso_linear_to_srgb) ||
+			!CompileComputePSO(kVisionShadersHlsl, "CSMainScaleMotion", m_pso_scale_motion) ||
 			!CompileComputePSO(kVisionShadersHlsl, "CSMainFillConstant", m_pso_fill_const) ||
 			!CompileComputePSO(kVisionShadersHlsl, "CSMainFillConstantR32", m_pso_fill_const_r32) ||
 			!CompileComputePSO(kVisionShadersHlsl, "CSMainFillConstantRG16", m_pso_fill_const_rg16) ||
@@ -475,6 +560,7 @@ void CSMainGpuOfRefine(uint3 tid : SV_DispatchThreadID)
 		m_pso_fill_const_rg16.Reset();
 		m_pso_fill_const_r32.Reset();
 		m_pso_fill_const.Reset();
+		m_pso_scale_motion.Reset();
 		m_pso_linear_to_srgb.Reset();
 		m_pso_srgb_to_linear.Reset();
 		m_heap.Reset();
@@ -639,6 +725,8 @@ void CSMainGpuOfRefine(uint3 tid : SV_DispatchThreadID)
 		cb.f0[3] = static_cast<float>(src_y + src_crop_h) * inv_h;
 		cb.u1[0] = dst_luma ? 1u : 0u;
 		cb.u1[1] = dst_bgra ? 1u : 0u;
+		cb.u1[2] = src_x;
+		cb.u1[3] = src_y;
 
 		const DescriptorAlloc alloc = AllocateSlot();
 		StageSrv(alloc.srv_cpu, 0, src_srgb);
@@ -668,11 +756,19 @@ void CSMainGpuOfRefine(uint3 tid : SV_DispatchThreadID)
 		ID3D12Resource* src_linear,
 		ID3D12Resource* dst_srgb,
 		uint32_t width,
-		uint32_t height)
+		uint32_t height,
+		float sharpness)
 	{
-		uint32_t cb[16]{};
-		cb[0] = width;
-		cb[1] = height;
+		struct
+		{
+			uint32_t u0[4];
+			float f0[4];
+			float f1[4];
+			uint32_t u1[4];
+		} cb{};
+		cb.u0[0] = width;
+		cb.u0[1] = height;
+		cb.f0[0] = std::clamp(sharpness, 0.0f, 1.0f);
 
 		const DescriptorAlloc alloc = AllocateSlot();
 		StageSrv(alloc.srv_cpu, 0, src_linear);
@@ -686,10 +782,48 @@ void CSMainGpuOfRefine(uint3 tid : SV_DispatchThreadID)
 
 		BindPipelineState(cmd_list);
 		cmd_list->SetPipelineState(m_pso_linear_to_srgb.Get());
-		cmd_list->SetComputeRoot32BitConstants(0, 16, cb, 0);
+		cmd_list->SetComputeRoot32BitConstants(0, 16, &cb, 0);
 		cmd_list->SetComputeRootDescriptorTable(1, alloc.srv_gpu);
 		cmd_list->SetComputeRootDescriptorTable(2, alloc.uav_gpu);
 		cmd_list->Dispatch((width + 15u) / 16u, (height + 15u) / 16u, 1);
+	}
+
+	void VisionComputeShaders::DispatchScaleMotion(ID3D12GraphicsCommandList* cmd_list,
+		ID3D12Resource* src_flow,
+		ID3D12Resource* dst_flow,
+		uint32_t src_w,
+		uint32_t src_h,
+		uint32_t dst_w,
+		uint32_t dst_h)
+	{
+		struct
+		{
+			uint32_t u0[4];
+			float f0[4];
+			float f1[4];
+			uint32_t u1[4];
+		} cb{};
+		cb.u0[0] = dst_w;
+		cb.u0[1] = dst_h;
+		cb.f0[0] = static_cast<float>(dst_w) / static_cast<float>((std::max)(src_w, 1u));
+		cb.f0[1] = static_cast<float>(dst_h) / static_cast<float>((std::max)(src_h, 1u));
+
+		const DescriptorAlloc alloc = AllocateSlot();
+		StageSrv(alloc.srv_cpu, 0, src_flow);
+		StageNullSrv(alloc.srv_cpu, 1, DXGI_FORMAT_R8G8B8A8_UNORM);
+		StageNullSrv(alloc.srv_cpu, 2, DXGI_FORMAT_R8G8B8A8_UNORM);
+		StageNullSrv(alloc.srv_cpu, 3, DXGI_FORMAT_R8G8B8A8_UNORM);
+		StageUav(alloc.uav_cpu, 0, dst_flow);
+		StageNullUav(alloc.uav_cpu, 1, DXGI_FORMAT_R8_UNORM);
+		StageNullUav(alloc.uav_cpu, 2, DXGI_FORMAT_R8G8B8A8_UNORM);
+		StageNullUav(alloc.uav_cpu, 3, DXGI_FORMAT_R8G8B8A8_UNORM);
+
+		BindPipelineState(cmd_list);
+		cmd_list->SetPipelineState(m_pso_scale_motion.Get());
+		cmd_list->SetComputeRoot32BitConstants(0, 16, &cb, 0);
+		cmd_list->SetComputeRootDescriptorTable(1, alloc.srv_gpu);
+		cmd_list->SetComputeRootDescriptorTable(2, alloc.uav_gpu);
+		cmd_list->Dispatch((dst_w + 15u) / 16u, (dst_h + 15u) / 16u, 1);
 	}
 
 	void VisionComputeShaders::DispatchFillConstant(ID3D12GraphicsCommandList* cmd_list,

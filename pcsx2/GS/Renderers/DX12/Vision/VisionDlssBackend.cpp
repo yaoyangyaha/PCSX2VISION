@@ -3,6 +3,7 @@
 
 #include "VisionDlssBackend.h"
 
+#include <algorithm>
 #include <cstdio>
 
 namespace Vision
@@ -180,9 +181,27 @@ namespace Vision
 
 		m_bypass = false;
 
-		const unsigned int flags =
-			static_cast<unsigned int>(NVSDK_NGX_DLSS_Feature_Flags_IsHDR | NVSDK_NGX_DLSS_Feature_Flags_AutoExposure);
+		const unsigned int flags = static_cast<unsigned int>(
+			NVSDK_NGX_DLSS_Feature_Flags_IsHDR |
+			NVSDK_NGX_DLSS_Feature_Flags_MVLowRes |
+			NVSDK_NGX_DLSS_Feature_Flags_AutoExposure);
 		const unsigned int preset = MapRenderPreset(desc.model);
+
+		NVSDK_NGX_PerfQuality_Value perf_quality = MapPerfQuality(desc.quality);
+		if (!native_aa)
+		{
+			const float scale = (std::max)(
+				static_cast<float>(desc.output_width) / static_cast<float>(desc.input_width),
+				static_cast<float>(desc.output_height) / static_cast<float>(desc.input_height));
+			if (scale >= 2.4f)
+				perf_quality = NVSDK_NGX_PerfQuality_Value_UltraPerformance;
+			else if (scale >= 1.85f)
+				perf_quality = NVSDK_NGX_PerfQuality_Value_MaxPerf;
+			else if (scale >= 1.60f)
+				perf_quality = NVSDK_NGX_PerfQuality_Value_Balanced;
+			else
+				perf_quality = NVSDK_NGX_PerfQuality_Value_MaxQuality;
+		}
 
 		params->Set(NVSDK_NGX_Parameter_CreationNodeMask, 1u);
 		params->Set(NVSDK_NGX_Parameter_VisibilityNodeMask, 1u);
@@ -190,7 +209,7 @@ namespace Vision
 		params->Set(NVSDK_NGX_Parameter_Height, static_cast<unsigned int>(desc.input_height));
 		params->Set(NVSDK_NGX_Parameter_OutWidth, static_cast<unsigned int>(desc.output_width));
 		params->Set(NVSDK_NGX_Parameter_OutHeight, static_cast<unsigned int>(desc.output_height));
-		params->Set(NVSDK_NGX_Parameter_PerfQualityValue, static_cast<int>(MapPerfQuality(desc.quality)));
+		params->Set(NVSDK_NGX_Parameter_PerfQualityValue, static_cast<int>(perf_quality));
 		params->Set(NVSDK_NGX_Parameter_DLSS_Feature_Create_Flags, static_cast<int>(flags));
 		params->Set(NVSDK_NGX_Parameter_DLSS_Enable_Output_Subrects, 0);
 
